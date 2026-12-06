@@ -337,3 +337,10 @@ a.bouton { text-decoration: none; display: inline-block; }
 .formulaire-simple .aide, .formulaire-simple .actions-formulaire { margin: 0; }
 textarea { font: inherit; font-size: .95rem; padding: .5rem .7rem; border-radius: 8px; border: 1px solid var(--bordure); background: var(--surface); color: var(--texte); resize: vertical; }
 @media (max-width: 480px) { .compte button { padding: .4rem .6rem; font-size: .88rem; } }
+
+/* Bouton clair / sombre : rond, en haut à droite de l'en-tête. */
+.entete { position: relative; }
+.entete > div:first-of-type { padding-right: 3rem; }
+.bouton-theme { position: absolute; top: .75rem; right: clamp(.75rem, 3vw, 2rem); width: 40px; height: 40px; padding: 0; border-radius: 50%; justify-content: center; }
+.bouton-theme svg { width: 20px; height: 20px; }
+.compte-etat:empty { display: none; }

@@ -375,6 +375,7 @@ function appliquerTheme(theme, enregistrer) {
   $("#icone-theme").innerHTML = ICONES_THEME[theme];
   $("#texte-theme").textContent = t(theme === "dark" ? "theme.clair" : "theme.sombre");
   $("#btn-theme").setAttribute("aria-label", t(theme === "dark" ? "theme.aria-clair" : "theme.aria-sombre"));
+  $("#btn-theme").title = t(theme === "dark" ? "theme.aria-clair" : "theme.aria-sombre");
   if (enregistrer) { try { localStorage.setItem("theme", theme); } catch (e) { /* navigation privée */ } }
 }
 
