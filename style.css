@@ -160,7 +160,7 @@ legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
 .legende { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: .9rem 0 .25rem; }
 .cle-ligne { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
 .graphique { position: relative; width: 100%; }
-.graphique svg { display: block; overflow: visible; font-size: 12px; }
+.graphique svg { display: block; overflow: visible; font-size: 12px; touch-action: pan-y; }
 .g-grille line { stroke: var(--grille); stroke-width: 1; }
 .g-grille text, .g-axe text { fill: var(--texte-doux); font-variant-numeric: tabular-nums; }
 .g-axe line { stroke: var(--axe); stroke-width: 1; }
@@ -171,12 +171,16 @@ legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
 .g-guide { stroke: var(--guide); stroke-width: 1; }
 .g-reticule { stroke: var(--reticule); stroke-width: 1; }
 .g-vide { fill: var(--texte-doux); font-size: 14px; }
-.infobulle { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--bordure); border-radius: 8px; box-shadow: 0 6px 20px var(--ombre); padding: .5rem .7rem; font-size: .82rem; min-width: 180px; max-width: 320px; z-index: 2; }
+.infobulle { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--bordure); border-radius: 8px; box-shadow: 0 6px 20px var(--ombre); padding: .5rem .7rem; font-size: .82rem; min-width: 180px; max-width: 340px; z-index: 2; }
 .ib-titre { font-weight: 600; margin-bottom: .3rem; }
 .ib-ligne { display: flex; align-items: center; gap: .45rem; margin-top: .2rem; }
 .ib-cle { width: 12px; height: 3px; border-radius: 2px; flex: none; }
 .ib-ligne strong { font-variant-numeric: tabular-nums; }
 .ib-nom { color: var(--texte-doux); }
+.ib-series { display: grid; grid-template-columns: repeat(6, auto); gap: 0 .55rem; margin: .25rem 0 .35rem 1.2rem; font-variant-numeric: tabular-nums; color: var(--texte-doux); }
+.ib-series > span { display: flex; flex-direction: column; align-items: flex-end; }
+.ib-series small { font-size: .68rem; }
+.ib-series .max { color: var(--texte); font-weight: 700; }
 
 .saisons { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; font-size: .85rem; }
 .saisons label { display: inline-flex; align-items: center; gap: .35rem; }
@@ -242,3 +246,6 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
   td.observation { min-width: 140px; }
   th, td { padding-left: .5rem; padding-right: .5rem; }
 }
+/* Zone de survol du graphique : pas de cadre après un appui au doigt, cadre visible au clavier. */
+.graphique svg rect:focus { outline: none; }
+.graphique svg rect:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

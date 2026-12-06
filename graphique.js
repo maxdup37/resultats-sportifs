@@ -47,6 +47,7 @@ function preparerSeries(resultats) {
       points = liste.map((r) => ({
         x: Date.parse(r.date), cle: r.date, etiquetteX: dateTexte(r.date), valeur: r.score,
         detail: `${r.competition} · ${r.lieu}`,
+        series: r.series || [],
       }));
     } else {
       const parSaison = new Map();
@@ -206,6 +207,24 @@ function dessinerGraphique(resultats) {
       nom.textContent = `${s.epreuve} · ${p.detail}`;
       ligne.append(cleCouleur, valeur, nom);
       infobulle.append(ligne);
+      // Vue « Chaque match » : les 6 séries du match, la meilleure en gras.
+      const series = (p.series || []).map((v) => (v == null ? null : Number(v)));
+      if (series.some((v) => v != null)) {
+        const max = Math.max(...series.filter((v) => v != null));
+        const bloc = document.createElement("div");
+        bloc.className = "ib-series";
+        series.forEach((v, i) => {
+          const cellule = document.createElement("span");
+          const etiquette = document.createElement("small");
+          etiquette.textContent = `S${i + 1}`;
+          const nombre = document.createElement("span");
+          nombre.textContent = v == null ? "–" : scoreTexte(v);
+          if (v != null && v === max) nombre.className = "max";
+          cellule.append(etiquette, nombre);
+          bloc.append(cellule);
+        });
+        infobulle.append(bloc);
+      }
     }
     infobulle.hidden = false;
     const largeurIb = infobulle.offsetWidth;
@@ -218,14 +237,18 @@ function dessinerGraphique(resultats) {
     marques.setAttribute("visibility", "hidden");
     infobulle.hidden = true;
   }
-  zone.addEventListener("pointermove", (e) => {
+  function suivrePointeur(e) {
     const rect = svg.getBoundingClientRect();
     const px = e.clientX - rect.left;
     let meilleur = 0;
     cles.forEach((c, i) => { if (Math.abs(X(c.x) - px) < Math.abs(X(cles[meilleur].x) - px)) meilleur = i; });
     montrer(meilleur);
-  });
-  zone.addEventListener("pointerleave", cacher);
+  }
+  // Souris : survol. Téléphone : un appui (ou un glissement horizontal) montre les valeurs,
+  // un appui ailleurs sur la page les cache.
+  zone.addEventListener("pointermove", suivrePointeur);
+  zone.addEventListener("pointerdown", suivrePointeur);
+  zone.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") cacher(); });
   zone.addEventListener("focus", () => montrer(indexCourant));
   zone.addEventListener("blur", cacher);
   zone.addEventListener("keydown", (e) => {
