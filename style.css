@@ -212,28 +212,34 @@ td.admin-seulement, th.admin-seulement { position: sticky; right: 0; background:
 th.admin-seulement { background: var(--entete-tableau); z-index: 1; }
 tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
 
-/* ---------- Téléphone : chaque résultat devient une fiche ---------- */
+/* ---------- Téléphone : chaque résultat devient une fiche (sauf si « Tableau » est choisi) ---------- */
 @media (max-width: 700px) {
-  .tableau-conteneur { background: none; border: 0; overflow: visible; }
-  table, tbody { display: block; }
-  thead { display: none; }
-  tbody tr {
+  .vue-fiches .tableau-conteneur { background: none; border: 0; overflow: visible; }
+  .vue-fiches table, .vue-fiches tbody { display: block; }
+  .vue-fiches thead { display: none; }
+  .vue-fiches tbody tr {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem;
     background: var(--surface); border: 1px solid var(--bordure); border-radius: 10px;
     padding: .7rem .9rem; margin-bottom: .6rem;
   }
-  tbody tr:hover { background: var(--surface); }
-  td { grid-column: 1; display: block; border: 0; padding: .12rem 0; white-space: normal; text-align: left; font-size: .92rem; }
-  td[data-l] { padding-left: 8.2rem; }
-  td.num { text-align: left; }
-  td[data-l]::before { content: attr(data-l); float: left; width: 7.8rem; margin-left: -8.2rem; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
-  td:empty { display: none; }
-  td.c-competition { order: -1; font-weight: 700; font-size: 1rem; padding-bottom: .3rem; }
-  td.observation { min-width: 0; max-width: none; }
-  td.c-actions { grid-column: 2; grid-row: 1 / span 3; position: static; box-shadow: none; background: none; align-self: start; }
-  tbody tr:hover td.admin-seulement { background: none; }
-  td.vide { display: block; grid-column: 1 / -1; }
+  .vue-fiches tbody tr:hover { background: var(--surface); }
+  .vue-fiches td { grid-column: 1; display: block; border: 0; padding: .12rem 0; white-space: normal; text-align: left; font-size: .92rem; }
+  .vue-fiches td[data-l] { padding-left: 8.2rem; }
+  .vue-fiches td.num { text-align: left; }
+  .vue-fiches td[data-l]::before { content: attr(data-l); float: left; width: 7.8rem; margin-left: -8.2rem; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
+  .vue-fiches td:empty { display: none; }
+  .vue-fiches td.c-competition { order: -1; font-weight: 700; font-size: 1rem; padding-bottom: .3rem; }
+  .vue-fiches td.observation { min-width: 0; max-width: none; }
+  .vue-fiches td.c-actions { grid-column: 2; grid-row: 1 / span 3; position: static; box-shadow: none; background: none; align-self: start; }
+  .vue-fiches tbody tr:hover td.admin-seulement { background: none; }
+  .vue-fiches td.vide { display: block; grid-column: 1 / -1; }
 }
+
+/* Bouton Fiches / Tableau : seulement sur téléphone. */
+.ligne-compteur { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 .5rem; }
+.ligne-compteur .compteur { margin: 0; }
+#choix-vue { display: none; }
+@media (max-width: 700px) { #choix-vue { display: inline-flex; } }
 
 /* ---------- Bouton clair / sombre ---------- */
 .bouton-theme { display: inline-flex; align-items: center; gap: .35rem; }

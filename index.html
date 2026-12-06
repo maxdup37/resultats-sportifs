@@ -85,7 +85,13 @@
       <button class="principal admin-seulement" id="btn-ajouter">+ Ajouter un résultat</button>
     </section>
 
-    <p class="compteur" id="compteur"></p>
+    <div class="ligne-compteur">
+      <p class="compteur" id="compteur"></p>
+      <div class="segmente" id="choix-vue" role="radiogroup" aria-label="Affichage des résultats">
+        <label><input type="radio" name="vue-resultats" value="fiches"><span>Fiches</span></label>
+        <label><input type="radio" name="vue-resultats" value="tableau"><span>Tableau</span></label>
+      </div>
+    </div>
 
     <div class="tableau-conteneur">
       <table id="tableau">

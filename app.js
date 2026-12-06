@@ -313,6 +313,21 @@ $("#btn-exporter-csv").addEventListener("click", () => {
   telecharger("resultats-paratir.csv", "﻿" + [entetes.join(";"), ...lignes].join("\r\n"), "text/csv");
 });
 
+// ---------- Affichage sur téléphone : fiches ou tableau ----------
+
+function appliquerVueResultats(vue, enregistrer) {
+  document.body.classList.toggle("vue-fiches", vue === "fiches");
+  document.querySelector(`[name=vue-resultats][value=${vue}]`).checked = true;
+  if (enregistrer) { try { localStorage.setItem("vue-resultats", vue); } catch (e) { /* navigation privée */ } }
+}
+document.querySelectorAll("[name=vue-resultats]").forEach((radio) =>
+  radio.addEventListener("change", (e) => appliquerVueResultats(e.target.value, true)));
+{
+  let vue = "fiches";
+  try { vue = localStorage.getItem("vue-resultats") === "tableau" ? "tableau" : "fiches"; } catch (e) { /* ignoré */ }
+  appliquerVueResultats(vue, false);
+}
+
 // ---------- Mode clair / sombre ----------
 
 const ICONES_THEME = {
