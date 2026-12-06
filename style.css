@@ -344,3 +344,6 @@ textarea { font: inherit; font-size: .95rem; padding: .5rem .7rem; border-radius
 .bouton-theme { position: absolute; top: .75rem; right: clamp(.75rem, 3vw, 2rem); width: 40px; height: 40px; padding: 0; border-radius: 50%; justify-content: center; }
 .bouton-theme svg { width: 20px; height: 20px; }
 .compte-etat:empty { display: none; }
+.liens-entete { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.pied p + p { margin-top: .5rem; }
+.liens-entete .lien-instagram { margin-top: .3rem; }

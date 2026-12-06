@@ -118,6 +118,8 @@ const TEXTES = {
     "export.texte": "Les résultats sont enregistrés en ligne : chaque modification est visible immédiatement sur tous les appareils.",
     "export.bouton": "Exporter (CSV pour Excel)",
     "pied.instagram": "Suivez mes compétitions sur Instagram :",
+    "fftir.lien": "Fiche officielle FFTir",
+    "fftir.pied": "Fiche d'athlète sur le site de la Fédération Française de Tir :",
     "erreur.chargement": "Impossible de charger les résultats. Vérifiez votre connexion internet et rechargez la page. (Détail : {d})",
   },
   en: {
@@ -235,6 +237,8 @@ const TEXTES = {
     "export.texte": "Results are stored online: every change is visible immediately on all devices.",
     "export.bouton": "Export (CSV for Excel)",
     "pied.instagram": "Follow my competitions on Instagram:",
+    "fftir.lien": "Official FFTir profile",
+    "fftir.pied": "Athlete profile on the French Shooting Federation website:",
     "erreur.chargement": "Unable to load the results. Check your internet connection and reload the page. (Detail: {d})",
   },
 };
