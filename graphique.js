@@ -226,6 +226,12 @@ function dessinerGraphique(resultats) {
         infobulle.append(bloc);
       }
     }
+    if (etatGraphique.vue === "saison") {
+      const aide = document.createElement("div");
+      aide.className = "ib-aide";
+      aide.textContent = "Séries de chaque match : vue « Chaque match »";
+      infobulle.append(aide);
+    }
     infobulle.hidden = false;
     const largeurIb = infobulle.offsetWidth;
     const gauche = x + 14 + largeurIb > largeur ? x - 14 - largeurIb : x + 14;

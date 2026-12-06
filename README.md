@@ -52,3 +52,8 @@ Site en ligne : https://maxdup37.github.io/resultats-sportifs/ (publié par GitH
 ## Auteur
 
 Maxence Dupont
+
+## Mise à jour du site
+
+Après une modification de `style.css` ou d'un fichier `.js`, changer le numéro `?v=…` dans `index.html`
+pour que les navigateurs chargent la nouvelle version tout de suite.
