@@ -259,8 +259,8 @@ $("#btn-exporter").addEventListener("click", () => {
 });
 
 $("#btn-exporter-csv").addEventListener("click", () => {
-  const entetes = ["Type", "Catégorie", "Saison", "Epreuve", "Compétition", "Date", "Lieu", "Titre", "Clt match",
-    "Finale O/N", "Clt final", "Observation", "S1", "S2", "S3", "S4", "S5", "S6", "Score", "Score finale"];
+  const entetes = ["Type", "Catégorie", "Saison", "Epreuve", "Compétition", "Date", "Lieu", "Titre", "Résultat match",
+    "Finale O/N", "Résultat finale", "Observation", "S1", "S2", "S3", "S4", "S5", "S6", "Score", "Score finale"];
   const cellule = (v) => {
     const t = typeof v === "number" ? String(v).replace(".", ",") : String(v ?? "");
     return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
