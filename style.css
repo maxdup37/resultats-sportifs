@@ -183,6 +183,11 @@ legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
 .saisons select { padding: .35rem .5rem; font-size: .85rem; }
 button.lien { border: 0; background: none; color: var(--accent); padding: .35rem .3rem; font-size: .85rem; text-decoration: underline; }
 
+/* Séries d'un match : grille compacte 3 × 2, meilleure série en gras. */
+.series { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 0 .65rem; font-size: .8rem; line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--texte-doux); }
+.series .max { color: var(--texte); font-weight: 700; }
+.series .vide-serie { text-align: center; }
+
 /* ---------- Connexion et messages ---------- */
 body:not(.admin) .admin-seulement { display: none !important; }
 .compte { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
@@ -229,3 +234,11 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
 /* ---------- Bouton clair / sombre ---------- */
 .bouton-theme { display: inline-flex; align-items: center; gap: .35rem; }
 .bouton-theme svg { width: 16px; height: 16px; flex: none; }
+
+/* En-têtes sur deux lignes si besoin, pour que toutes les colonnes tiennent sur ordinateur. */
+@media (min-width: 701px) {
+  th { white-space: normal; line-height: 1.2; vertical-align: bottom; }
+  th.num { max-width: 6.5em; }
+  td.observation { min-width: 140px; }
+  th, td { padding-left: .5rem; padding-right: .5rem; }
+}

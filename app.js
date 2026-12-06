@@ -81,6 +81,16 @@ const classementFinal = (r) => r.clt_final ?? (r.finale === "O" ? null : r.clt_m
 
 // ---------- Affichage ----------
 
+// Les 6 séries d'un match, en grille 3 × 2 ; la meilleure est mise en avant.
+function seriesHtml(series) {
+  const valeurs = (series || []).map((v) => (v == null ? null : Number(v)));
+  if (!valeurs.some((v) => v != null)) return "";
+  const max = Math.max(...valeurs.filter((v) => v != null));
+  return `<span class="series" aria-label="Séries : ${valeurs.map((v) => (v == null ? "vide" : formatScore(v))).join(", ")}">${
+    valeurs.map((v) => (v == null ? '<span class="vide-serie">–</span>'
+      : `<span${v === max ? ' class="max"' : ""}>${formatScore(v)}</span>`)).join("")}</span>`;
+}
+
 function resultatsFiltres() {
   const termes = normaliser($("#recherche").value).split(/\s+/).filter(Boolean);
   const epreuve = $("#filtre-epreuve").value;
@@ -108,7 +118,7 @@ function afficherTableau() {
   const { liste, termes } = resultatsFiltres();
   $("#compteur").textContent = `${liste.length} résultat${liste.length > 1 ? "s" : ""} affiché${liste.length > 1 ? "s" : ""} sur ${resultats.length}`;
   if (!liste.length) {
-    corpsTableau.innerHTML = `<tr><td colspan="11" class="vide">Aucun résultat ne correspond à la recherche.</td></tr>`;
+    corpsTableau.innerHTML = `<tr><td colspan="13" class="vide">Aucun résultat ne correspond à la recherche.</td></tr>`;
     return;
   }
   const s = (t) => surligner(t, termes);
@@ -122,8 +132,10 @@ function afficherTableau() {
       <td class="c-lieu" data-l="Lieu">${s(r.lieu)}</td>
       <td class="c-type" data-l="Type">${s(r.titre === "Equipe" ? "Équipe" : r.titre)}</td>
       <td class="num" data-l="Score">${s(formatScore(r.score))}</td>
+      <td class="c-series" data-l="Séries">${seriesHtml(r.series)}</td>
       <td class="num" data-l="Résultat match">${clt(r.clt_match)}</td>
       <td class="num" data-l="Résultat finale">${clt(r.clt_final)}</td>
+      <td class="num" data-l="Score finale">${s(formatScore(r.score_finale))}</td>
       <td class="observation" data-l="Observation">${s(r.observation)}</td>
       <td class="admin-seulement c-actions"><div class="actions">
         <button data-modifier="${r.id}" aria-label="Modifier" title="Modifier">✎</button>
