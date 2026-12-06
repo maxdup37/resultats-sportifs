@@ -17,9 +17,16 @@
       <div><dt>R5</dt><dd>10 m carabine à air, couché</dd></div>
       <div><dt>R9</dt><dd>50 m carabine, couché</dd></div>
     </dl>
+    <div class="compte">
+      <span id="compte-etat" class="compte-etat"></span>
+      <button id="btn-connexion">Se connecter</button>
+      <button id="btn-deconnexion" hidden>Se déconnecter</button>
+    </div>
   </header>
 
   <main>
+    <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
     <section class="resume" id="resume" aria-label="Résumé"></section>
 
     <section class="carte-graphique" aria-labelledby="titre-graphique">
@@ -57,7 +64,7 @@
         <option value="Compétition">Compétitions</option>
         <option value="Autre">Autres (évaluations, stages…)</option>
       </select>
-      <button class="principal" id="btn-ajouter">+ Ajouter un résultat</button>
+      <button class="principal admin-seulement" id="btn-ajouter">+ Ajouter un résultat</button>
     </section>
 
     <p class="compteur" id="compteur"></p>
@@ -76,20 +83,17 @@
             <th data-tri="clt_match" class="num">Résultat match</th>
             <th data-tri="clt_final" class="num">Résultat finale</th>
             <th>Observation</th>
-            <th><span class="visuellement-cache">Actions</span></th>
+            <th class="admin-seulement"><span class="visuellement-cache">Actions</span></th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
 
-    <section class="sauvegarde" aria-label="Sauvegarde des données">
-      <p>Les modifications sont enregistrées dans ce navigateur. Exportez-les pour les garder ou les transférer.</p>
+    <section class="sauvegarde" aria-label="Export des données">
+      <p>Les résultats sont enregistrés en ligne : chaque modification est visible immédiatement sur tous les appareils.</p>
       <div class="boutons">
-        <button id="btn-exporter">Exporter (JSON)</button>
         <button id="btn-exporter-csv">Exporter (CSV pour Excel)</button>
-        <label class="bouton">Importer (JSON)<input type="file" id="fichier-import" accept="application/json,.json" hidden></label>
-        <button id="btn-reinitialiser" class="danger">Revenir aux données d'origine</button>
       </div>
     </section>
   </main>
@@ -143,7 +147,22 @@
     </form>
   </dialog>
 
-  <script src="donnees/resultats.js"></script>
+  <dialog id="connexion-dialogue">
+    <form id="connexion-formulaire" class="connexion">
+      <h2>Se connecter</h2>
+      <p class="aide">Réservé à l'administrateur du site, pour ajouter, modifier ou supprimer des résultats.</p>
+      <label>E-mail <input type="email" name="email" autocomplete="email" autocapitalize="off" required></label>
+      <label>Mot de passe <input type="password" name="motdepasse" autocomplete="current-password" required></label>
+      <p id="connexion-erreur" class="erreur" role="alert" hidden></p>
+      <div class="actions-formulaire">
+        <button type="button" id="btn-connexion-annuler">Annuler</button>
+        <button type="submit" class="principal" id="btn-connexion-valider">Se connecter</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
   <script src="graphique.js"></script>
   <script src="app.js"></script>
 </body>

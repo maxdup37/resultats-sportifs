@@ -1,10 +1,12 @@
 // Gestion des résultats para-tir : ajout, modification, suppression, recherche.
-// Les données sont gardées dans le navigateur (localStorage).
+// Les données sont stockées en ligne dans Supabase : tout le monde peut les voir,
+// seul l'administrateur connecté peut les modifier.
 
-const CLE_STOCKAGE = "resultats-paratir-v1";
 const EPREUVES = ["R4", "R5", "R9"];
+const base = window.supabase.createClient(window.CONFIG_SUPABASE.url, window.CONFIG_SUPABASE.cle);
 
-let resultats = charger();
+let resultats = [];
+let estAdmin = false;
 let idEnCours = null; // null = ajout, sinon id du résultat modifié
 let tri = { champ: "date", sens: -1 };
 
@@ -15,20 +17,33 @@ const formulaire = $("#formulaire");
 
 // ---------- Données ----------
 
-function charger() {
-  try {
-    const brut = localStorage.getItem(CLE_STOCKAGE);
-    if (brut) return JSON.parse(brut);
-  } catch (e) { /* données illisibles : on repart des données d'origine */ }
-  return structuredClone(window.RESULTATS_INITIAUX || []);
+async function chargerResultats() {
+  $("#compteur").textContent = "Chargement des résultats…";
+  const { data, error } = await base.from("resultats").select("*").order("date", { ascending: false, nullsFirst: false });
+  if (error) {
+    afficherMessage("Impossible de charger les résultats. Vérifiez votre connexion internet et rechargez la page.", "erreur");
+    $("#compteur").textContent = "";
+    return;
+  }
+  resultats = data.map(normaliserLigne);
+  rafraichir();
 }
 
-function sauvegarder() {
-  localStorage.setItem(CLE_STOCKAGE, JSON.stringify(resultats));
+// La base renvoie null pour une date vide ; le reste du code attend des textes.
+function normaliserLigne(r) {
+  return { ...r, date: r.date ?? "", series: r.series ?? [] };
 }
 
-function prochainId() {
-  return resultats.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+// ---------- Messages ----------
+
+let minuterieMessage;
+function afficherMessage(texte, type = "info") {
+  const m = $("#message");
+  m.textContent = texte;
+  m.className = `message message-${type}`;
+  m.hidden = false;
+  clearTimeout(minuterieMessage);
+  if (type !== "erreur") minuterieMessage = setTimeout(() => { m.hidden = true; }, 4000);
 }
 
 // ---------- Outils ----------
@@ -110,7 +125,7 @@ function afficherTableau() {
       <td class="num">${clt(r.clt_match)}</td>
       <td class="num">${clt(r.clt_final)}</td>
       <td class="observation">${s(r.observation)}</td>
-      <td><div class="actions">
+      <td class="admin-seulement"><div class="actions">
         <button data-modifier="${r.id}" aria-label="Modifier" title="Modifier">✎</button>
         <button data-supprimer="${r.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
       </div></td>
@@ -200,19 +215,31 @@ function lireFormulaire() {
   };
 }
 
-formulaire.addEventListener("submit", (e) => {
+formulaire.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!formulaire.reportValidity()) return;
-  const donnees = lireFormulaire();
-  if (idEnCours == null) {
-    resultats.push({ id: prochainId(), ...donnees });
-  } else {
-    const i = resultats.findIndex((r) => r.id === idEnCours);
-    resultats[i] = { ...resultats[i], ...donnees };
+  const donnees = { ...lireFormulaire(), modifie_le: new Date().toISOString() };
+  donnees.date = donnees.date || null;
+  const bouton = $("#btn-enregistrer");
+  bouton.disabled = true;
+  bouton.textContent = "Enregistrement…";
+  const requete = idEnCours == null
+    ? base.from("resultats").insert(donnees).select()
+    : base.from("resultats").update(donnees).eq("id", idEnCours).select();
+  const { data, error } = await requete;
+  bouton.disabled = false;
+  bouton.textContent = "Enregistrer";
+  if (error || !data || !data.length) {
+    afficherMessage("L'enregistrement a échoué. Êtes-vous bien connecté ? " + (error ? `(${error.message})` : ""), "erreur");
+    return;
   }
-  sauvegarder();
+  const ligne = normaliserLigne(data[0]);
+  const ajout = idEnCours == null;
+  if (ajout) resultats.push(ligne);
+  else resultats[resultats.findIndex((r) => r.id === idEnCours)] = ligne;
   dialogue.close();
   rafraichir();
+  afficherMessage(ajout ? "Résultat ajouté." : "Résultat modifié.", "succes");
 });
 
 $("#btn-annuler").addEventListener("click", () => dialogue.close());
@@ -228,13 +255,20 @@ corpsTableau.addEventListener("click", (e) => {
   } else if (bouton.dataset.supprimer) {
     const r = resultats.find((x) => x.id === Number(bouton.dataset.supprimer));
     const description = [r.epreuve, r.competition, r.lieu, formatDate(r.date)].filter(Boolean).join(" · ");
-    if (confirm(`Supprimer ce résultat ?\n\n${description}`)) {
-      resultats = resultats.filter((x) => x.id !== r.id);
-      sauvegarder();
-      rafraichir();
-    }
+    if (confirm(`Supprimer ce résultat ?\n\n${description}`)) supprimer(r.id);
   }
 });
+
+async function supprimer(id) {
+  const { data, error } = await base.from("resultats").delete().eq("id", id).select();
+  if (error || !data || !data.length) {
+    afficherMessage("La suppression a échoué. Êtes-vous bien connecté ? " + (error ? `(${error.message})` : ""), "erreur");
+    return;
+  }
+  resultats = resultats.filter((x) => x.id !== id);
+  rafraichir();
+  afficherMessage("Résultat supprimé.", "succes");
+}
 
 document.querySelectorAll("th[data-tri]").forEach((th) => {
   th.addEventListener("click", () => {
@@ -246,7 +280,7 @@ document.querySelectorAll("th[data-tri]").forEach((th) => {
 
 ["#recherche", "#filtre-epreuve", "#filtre-section"].forEach((sel) => $(sel).addEventListener("input", afficherTableau));
 
-// ---------- Export / import / réinitialisation ----------
+// ---------- Export CSV ----------
 
 function telecharger(nom, contenu, type) {
   const url = URL.createObjectURL(new Blob([contenu], { type }));
@@ -254,10 +288,6 @@ function telecharger(nom, contenu, type) {
   a.click();
   URL.revokeObjectURL(url);
 }
-
-$("#btn-exporter").addEventListener("click", () => {
-  telecharger("resultats-paratir.json", JSON.stringify(resultats, null, 1), "application/json");
-});
 
 $("#btn-exporter-csv").addEventListener("click", () => {
   const entetes = ["Type", "Catégorie", "Saison", "Epreuve", "Compétition", "Date", "Lieu", "Titre", "Résultat match",
@@ -271,29 +301,59 @@ $("#btn-exporter-csv").addEventListener("click", () => {
   telecharger("resultats-paratir.csv", "﻿" + [entetes.join(";"), ...lignes].join("\r\n"), "text/csv");
 });
 
-$("#fichier-import").addEventListener("change", async (e) => {
-  const fichier = e.target.files[0];
-  if (!fichier) return;
-  try {
-    const donnees = JSON.parse(await fichier.text());
-    if (!Array.isArray(donnees)) throw new Error("format");
-    if (confirm(`Remplacer les ${resultats.length} résultats actuels par les ${donnees.length} du fichier ?`)) {
-      resultats = donnees.map((r, i) => ({ ...r, id: r.id ?? i + 1 }));
-      sauvegarder();
-      rafraichir();
-    }
-  } catch {
-    alert("Ce fichier n'est pas un export valide de cette page.");
+// ---------- Connexion ----------
+
+const dialogueConnexion = $("#connexion-dialogue");
+const formulaireConnexion = $("#connexion-formulaire");
+
+async function mettreAJourCompte(session) {
+  estAdmin = false;
+  if (session) {
+    const { data } = await base.rpc("est_administrateur");
+    estAdmin = data === true;
   }
-  e.target.value = "";
+  document.body.classList.toggle("admin", estAdmin);
+  $("#btn-connexion").hidden = !!session;
+  $("#btn-deconnexion").hidden = !session;
+  $("#compte-etat").textContent = session ? (estAdmin ? "Connecté · modification activée" : "Connecté · lecture seule") : "";
+}
+
+$("#btn-connexion").addEventListener("click", () => {
+  formulaireConnexion.reset();
+  $("#connexion-erreur").hidden = true;
+  dialogueConnexion.showModal();
+});
+$("#btn-connexion-annuler").addEventListener("click", () => dialogueConnexion.close());
+
+formulaireConnexion.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const bouton = $("#btn-connexion-valider");
+  bouton.disabled = true;
+  bouton.textContent = "Connexion…";
+  const { error } = await base.auth.signInWithPassword({
+    email: formulaireConnexion.elements.email.value.trim(),
+    password: formulaireConnexion.elements.motdepasse.value,
+  });
+  bouton.disabled = false;
+  bouton.textContent = "Se connecter";
+  if (error) {
+    const erreur = $("#connexion-erreur");
+    erreur.textContent = /invalid/i.test(error.message) ? "E-mail ou mot de passe incorrect." : `Connexion impossible (${error.message}).`;
+    erreur.hidden = false;
+    return;
+  }
+  dialogueConnexion.close();
+  afficherMessage("Vous êtes connecté.", "succes");
 });
 
-$("#btn-reinitialiser").addEventListener("click", () => {
-  if (confirm("Effacer toutes vos modifications et revenir aux données du fichier Excel d'origine ?")) {
-    localStorage.removeItem(CLE_STOCKAGE);
-    resultats = charger();
-    rafraichir();
-  }
+$("#btn-deconnexion").addEventListener("click", async () => {
+  await base.auth.signOut();
+  afficherMessage("Vous êtes déconnecté.");
 });
 
-rafraichir();
+base.auth.onAuthStateChange((evenement, session) => {
+  // Appel différé : on ne fait pas de requête Supabase directement dans ce rappel.
+  setTimeout(() => mettreAJourCompte(session), 0);
+});
+
+chargerResultats();

@@ -17,29 +17,37 @@ Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir
 - **Graphique de l'évolution des scores** par épreuve (R4, R5, R9), en moyenne par saison ou match par match.
   Survolez le graphique (ou utilisez les flèches du clavier) pour lire les valeurs ; cochez/décochez les épreuves,
   et incluez si besoin les évaluations et stages. Il se met à jour à chaque ajout ou modification.
-- **Tableau des résultats** : 121 résultats importés depuis le fichier Excel (compétitions de 2014 à 2026, évaluations et stages).
+- **Tableau des résultats** : 121 résultats repris du fichier Excel (compétitions de 2014 à 2026, évaluations et stages), stockés en ligne.
 - **Barre de recherche** : lieu, compétition, saison, observation, score… Elle ne tient pas compte des accents ni des majuscules et surligne les termes trouvés.
 - **Filtres** par épreuve (R4, R5, R9) et par type (compétitions ou autres résultats).
 - **Tri** en cliquant sur les en-têtes de colonnes.
-- **Ajouter, modifier, supprimer** un résultat avec un formulaire. Le score total se calcule à partir des 6 séries.
+- **Ajouter, modifier, supprimer** un résultat (réservé à l'administrateur connecté). Le score total se calcule à partir des 6 séries.
 - **Résumé** : médailles nationales (CdF) et internationales (WSPS), record par épreuve en compétition.
-- **Export** en JSON ou en CSV (ouvrable dans Excel), **import** d'un export JSON.
+- **Export** en CSV (ouvrable dans Excel).
 
-## Où sont enregistrées les modifications ?
+## Données et connexion
 
-Le site est statique, sans serveur. Les ajouts, modifications et suppressions sont enregistrés **dans le navigateur** (localStorage) :
-ils restent après fermeture de la page, mais uniquement sur cet appareil et ce navigateur.
-Pour les sauvegarder ou les transférer, utilisez **Exporter (JSON)**, puis **Importer (JSON)** sur l'autre appareil.
+Les résultats sont stockés dans une base **Supabase** :
+
+- **tout le monde** peut consulter le site ;
+- seul **l'administrateur** peut ajouter, modifier ou supprimer, après s'être connecté (bouton « Se connecter ») ;
+- chaque modification est visible immédiatement sur tous les appareils.
+
+La protection est assurée par les règles d'accès de la base (`supabase/schema.sql`), pas par la page :
+les clés présentes dans `config.js` sont publiques par nature et ne permettent que la lecture.
+Les inscriptions sont fermées dans Supabase ; le mot de passe se change dans
+Supabase → Authentication → Users.
 
 ## Utilisation
 
-Ouvrir `index.html` dans un navigateur. Pas d'installation nécessaire.
+Site en ligne : https://maxdup37.github.io/resultats-sportifs/ (publié par GitHub Pages depuis la branche `main`).
 
 ## Fichiers
 
 - `index.html`, `style.css`, `app.js` : le site.
 - `graphique.js` : le graphique d'évolution (SVG, sans bibliothèque externe).
-- `donnees/resultats.js` : les données d'origine, extraites de « DUPONT Maxence - Résultats paratir sportif v8.xlsx ».
+- `config.js` : adresse et clé publique de la base Supabase.
+- `supabase/schema.sql` : structure de la base et règles d'accès.
 
 ## Auteur
 

@@ -134,3 +134,23 @@ legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
 .ib-cle { width: 12px; height: 3px; border-radius: 2px; flex: none; }
 .ib-ligne strong { font-variant-numeric: tabular-nums; }
 .ib-nom { color: var(--texte-doux); }
+
+/* ---------- Connexion et messages ---------- */
+body:not(.admin) .admin-seulement { display: none !important; }
+.compte { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.compte-etat { font-size: .85rem; color: var(--texte-doux); }
+.message { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: 8px; font-weight: 500; border: 1px solid var(--bordure); background: var(--surface); }
+.message-succes { border-color: #9fd8b4; background: #ecf8f0; color: #0f6a35; }
+.message-erreur { border-color: #f1b0aa; background: #fdf0ef; color: var(--danger); }
+.connexion { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+.connexion h2 { margin: 0; font-size: 1.25rem; }
+.connexion .aide { margin: 0; }
+.connexion label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: var(--texte-doux); }
+.connexion input { font-size: 16px; }
+.connexion .actions-formulaire { margin-top: .4rem; }
+.erreur { color: var(--danger); margin: 0; font-size: .9rem; }
+#connexion-dialogue { width: min(420px, 95vw); }
+/* Colonne des boutons ✎ / ✕ toujours visible à droite, même si le tableau défile. */
+td.admin-seulement, th.admin-seulement { position: sticky; right: 0; background: var(--surface); box-shadow: -1px 0 0 var(--bordure); }
+th.admin-seulement { background: #eef1f5; z-index: 1; }
+tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
