@@ -56,6 +56,7 @@ Site en ligne : https://maxdup37.github.io/resultats-sportifs/ (publié par GitH
 - `config.js` : adresse et clé publique de la base Supabase.
 - `supabase/schema.sql` : structure complète de la base et règles d'accès.
 - `supabase/ajout-presentation-calendrier.sql` : ajout des tables de la présentation et du calendrier (à lancer une fois si la base a été créée avant).
+- `.github/workflows/garder-base-active.yml` : lit la base deux fois par semaine pour éviter sa mise en pause (offre gratuite Supabase).
 
 ## Auteur
 

@@ -1,0 +1,27 @@
+# Garde la base Supabase active : sur l'offre gratuite, un projet sans activité
+# pendant environ une semaine peut être mis en pause (le site ne charge alors plus les résultats).
+# Deux fois par semaine, on lit un résultat via l'API publique (clé publique de config.js, lecture seule).
+name: Garder la base active
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"   # lundi et jeudi, 6 h 17 UTC
+  workflow_dispatch:          # lancement à la main possible (onglet Actions)
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire un résultat dans Supabase
+        run: |
+          url=$(grep -o 'https://[a-z0-9]*\.supabase\.co' config.js)
+          cle=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*' config.js)
+          code=$(curl -s -o reponse.json -w '%{http_code}' "$url/rest/v1/resultats?select=id&limit=1" \
+            -H "apikey: $cle" -H "Authorization: Bearer $cle")
+          echo "Réponse HTTP : $code"
+          cat reponse.json; echo
+          test "$code" = "200"

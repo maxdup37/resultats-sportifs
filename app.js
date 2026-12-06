@@ -148,6 +148,7 @@ function afficherTableau() {
       <td class="observation admin-seulement" data-l="${t("col.observation")}">${s(r.observation)}</td>
       <td class="admin-seulement c-actions"><div class="actions">
         <button data-modifier="${r.id}" aria-label="Modifier" title="Modifier">✎</button>
+        <button data-dupliquer="${r.id}" aria-label="Dupliquer" title="Dupliquer (même match, en individuel ou en équipe)">⧉</button>
         <button data-supprimer="${r.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
       </div></td>
     </tr>`;
@@ -261,10 +262,11 @@ function rafraichir() {
 
 // ---------- Formulaire (ajouter / modifier) ----------
 
-function ouvrirFormulaire(resultat) {
+// copie = true : nouveau résultat prérempli à partir d'un existant (bouton ⧉ Dupliquer).
+function ouvrirFormulaire(resultat, copie = false) {
   formulaire.reset();
-  idEnCours = resultat ? resultat.id : null;
-  $("#formulaire-titre").textContent = resultat ? "Modifier le résultat" : "Ajouter un résultat";
+  idEnCours = resultat && !copie ? resultat.id : null;
+  $("#formulaire-titre").textContent = copie ? "Dupliquer le résultat" : resultat ? "Modifier le résultat" : "Ajouter un résultat";
   remplirCompetitions(resultat && resultat.competition);
   remplirSaisonsFormulaire(resultat && resultat.saison);
   if (resultat) {
@@ -274,6 +276,11 @@ function ouvrirFormulaire(resultat) {
       el[champ].value = resultat[champ] ?? "";
     }
     (resultat.series || []).forEach((v, i) => { el["s" + (i + 1)].value = v ?? ""; });
+    if (copie) {
+      // Le plus souvent, le double d'un match individuel est le résultat par équipe (et inversement).
+      el.titre.value = resultat.titre === "Equipe" ? "Individuel" : "Equipe";
+      for (const champ of ["clt_match", "finale", "clt_final", "score_finale", "observation"]) el[champ].value = "";
+    }
   }
   dialogue.showModal();
 }
@@ -331,7 +338,9 @@ $("#btn-ajouter").addEventListener("click", () => ouvrirFormulaire(null));
 corpsTableau.addEventListener("click", (e) => {
   const bouton = e.target.closest("button");
   if (!bouton) return;
-  if (bouton.dataset.modifier) {
+  if (bouton.dataset.dupliquer) {
+    ouvrirFormulaire(resultats.find((r) => r.id === Number(bouton.dataset.dupliquer)), true);
+  } else if (bouton.dataset.modifier) {
     ouvrirFormulaire(resultats.find((r) => r.id === Number(bouton.dataset.modifier)));
   } else if (bouton.dataset.supprimer) {
     const r = resultats.find((x) => x.id === Number(bouton.dataset.supprimer));
