@@ -15,7 +15,7 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Lire un résultat dans Supabase
         run: |
           url=$(grep -o 'https://[a-z0-9]*\.supabase\.co' config.js)
