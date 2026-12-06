@@ -162,6 +162,7 @@ function afficherResume() {
 function rafraichir() {
   afficherResume();
   afficherTableau();
+  dessinerGraphique(resultats);
 }
 
 // ---------- Formulaire (ajouter / modifier) ----------

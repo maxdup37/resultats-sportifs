@@ -22,6 +22,30 @@
   <main>
     <section class="resume" id="resume" aria-label="Résumé"></section>
 
+    <section class="carte-graphique" aria-labelledby="titre-graphique">
+      <div class="graphique-entete">
+        <div>
+          <h2 id="titre-graphique">Évolution des scores</h2>
+          <p class="graphique-sous-titre">Score total des matchs individuels (6 séries), par épreuve</p>
+        </div>
+        <div class="graphique-commandes">
+          <div class="segmente" role="radiogroup" aria-label="Vue">
+            <label><input type="radio" name="vue-graphique" value="saison" checked><span>Moyenne par saison</span></label>
+            <label><input type="radio" name="vue-graphique" value="match"><span>Chaque match</span></label>
+          </div>
+          <label class="case"><input type="checkbox" id="graphique-autres"> Inclure évaluations et stages</label>
+        </div>
+      </div>
+      <div class="legende" aria-label="Épreuves affichées">
+        <label class="case"><input type="checkbox" data-serie="R4" checked><span class="cle-ligne" style="background:var(--serie-1)"></span>R4 · 10 m debout</label>
+        <label class="case"><input type="checkbox" data-serie="R5" checked><span class="cle-ligne" style="background:var(--serie-2)"></span>R5 · 10 m couché</label>
+        <label class="case"><input type="checkbox" data-serie="R9" checked><span class="cle-ligne" style="background:var(--serie-3)"></span>R9 · 50 m couché</label>
+      </div>
+      <div id="graphique" class="graphique">
+        <div id="graphique-infobulle" class="infobulle" hidden></div>
+      </div>
+    </section>
+
     <section class="barre-outils" aria-label="Recherche et filtres">
       <input type="search" id="recherche" placeholder="Rechercher (lieu, compétition, saison, observation…)" aria-label="Rechercher">
       <select id="filtre-epreuve" aria-label="Filtrer par épreuve">
@@ -120,6 +144,7 @@
   </dialog>
 
   <script src="donnees/resultats.js"></script>
+  <script src="graphique.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
