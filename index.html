@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-07-2">
+  <link rel="stylesheet" href="style.css?v=2026-12-07-3">
   <script>
     // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
     (function () {
@@ -63,11 +63,11 @@
 
   <nav class="nav-sections" data-i18n-aria="nav.aria" aria-label="Sections">
     <div class="nav-interieur">
-      <a href="#haut" class="nav-nom">M. Dupont</a>
+      <a href="#accueil" class="nav-nom">M. Dupont</a>
+      <a href="#accueil" data-i18n="nav.accueil">Accueil</a>
       <a href="#palmares" data-i18n="palmares.titre">Palmarès</a>
       <a href="#progression" data-i18n="nav.progression">Progression</a>
       <a href="#resultats" data-i18n="nav.resultats">Résultats</a>
-      <a href="#section-calendrier" data-i18n="nav.calendrier">Calendrier</a>
       <a href="#section-instagram">Instagram</a>
     </div>
   </nav>
@@ -75,6 +75,7 @@
   <main>
     <p id="message" class="message" role="status" aria-live="polite" hidden></p>
 
+    <div class="page" id="accueil" data-page="accueil">
     <div class="duo">
       <section class="bloc apropos" aria-labelledby="titre-apropos">
         <p class="surtitre" data-i18n="apropos.titre">À propos</p>
@@ -91,7 +92,37 @@
       </section>
     </div>
 
-    <section class="bloc palmares" id="palmares" aria-labelledby="titre-palmares">
+    <section class="bloc derniers" aria-labelledby="titre-derniers">
+      <div class="bloc-entete">
+        <div>
+          <p class="surtitre" data-i18n="palmares.titre">Palmarès</p>
+          <h2 id="titre-derniers" data-i18n="accueil.derniers">Derniers podiums</h2>
+        </div>
+        <a class="lien-suite" href="#palmares" data-i18n="accueil.voir-palmares">Tout le palmarès →</a>
+      </div>
+      <ol class="derniers-liste" id="derniers-podiums"></ol>
+    </section>
+
+    <div class="raccourcis">
+      <a class="raccourci" href="#progression">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg>
+        <strong data-i18n="nav.progression">Progression</strong>
+        <span data-i18n="accueil.progression">L'évolution des scores saison après saison</span>
+      </a>
+      <a class="raccourci" href="#resultats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <strong data-i18n="nav.resultats">Résultats</strong>
+        <span data-i18n="accueil.resultats">Tous les matchs, avec les séries et la recherche</span>
+      </a>
+      <a class="raccourci" href="#palmares">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>
+        <strong data-i18n="palmares.titre">Palmarès</strong>
+        <span data-i18n="accueil.palmares">Les podiums nationaux et internationaux</span>
+      </a>
+    </div>
+    </div>
+
+    <section class="bloc palmares page" id="palmares" data-page="palmares" aria-labelledby="titre-palmares">
       <p class="surtitre" data-i18n="palmares.titre">Palmarès</p>
       <h2 id="titre-palmares" data-i18n="palmares.grand-titre">Les podiums</h2>
       <p class="sous-titre-section" data-i18n="palmares.sous-titre">Podiums au Championnat de France et en compétition internationale WSPS</p>
@@ -107,7 +138,7 @@
       </div>
     </section>
 
-    <section class="bloc carte-graphique" id="progression" aria-labelledby="titre-graphique">
+    <section class="bloc carte-graphique page" id="progression" data-page="progression" aria-labelledby="titre-graphique">
       <div class="graphique-entete">
         <div>
           <p class="surtitre" data-i18n="nav.progression">Progression</p>
@@ -137,7 +168,7 @@
       </div>
     </section>
 
-    <section class="bloc resultats" id="resultats" aria-labelledby="titre-resultats">
+    <section class="bloc resultats page" id="resultats" data-page="resultats" aria-labelledby="titre-resultats">
       <p class="surtitre" data-i18n="nav.resultats">Résultats</p>
       <h2 id="titre-resultats" data-i18n="resultats.titre">Tous les résultats</h2>
       <section class="barre-outils" data-i18n-aria="outils.aria" aria-label="Recherche et filtres">
@@ -190,7 +221,7 @@
       </div>
     </section>
 
-    <section class="bloc instagram" id="section-instagram" aria-labelledby="titre-instagram" hidden>
+    <section class="bloc instagram page" id="section-instagram" data-page="instagram" aria-labelledby="titre-instagram" hidden>
       <div class="instagram-entete">
         <div><p class="surtitre">Instagram</p>
         <h2 id="titre-instagram" data-i18n="instagram.titre">Sur Instagram</h2></div>
@@ -334,9 +365,9 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="i18n.js?v=2026-12-07-2"></script>
-  <script src="config.js?v=2026-12-07-2"></script>
-  <script src="graphique.js?v=2026-12-07-2"></script>
-  <script src="app.js?v=2026-12-07-2"></script>
+  <script src="i18n.js?v=2026-12-07-3"></script>
+  <script src="config.js?v=2026-12-07-3"></script>
+  <script src="graphique.js?v=2026-12-07-3"></script>
+  <script src="app.js?v=2026-12-07-3"></script>
 </body>
 </html>

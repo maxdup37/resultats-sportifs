@@ -182,6 +182,16 @@ function afficherPalmares() {
       </span>
     </li>`;
   };
+  // Accueil : les 4 podiums les plus récents.
+  $("#derniers-podiums").innerHTML = medailles.slice(0, 4).map((r) => {
+    const place = classementFinal(r);
+    return `<li class="podium-carte podium-${place}">
+      <span class="medaille-pastille medaille-fond-${place}" aria-label="${echapper(t("medaille.aria", { m: t("medaille." + place) }))}">${place}</span>
+      <strong>${echapper(nomCompetition(r.competition))}</strong>
+      <span>${echapper([t("medaille." + place), r.epreuve, nomType(r.titre)].filter(Boolean).join(" · "))}</span>
+      <span class="podium-lieu">${echapper([r.lieu, r.date ? r.date.slice(0, 4) : ""].filter(Boolean).join(" · "))}</span>
+    </li>`;
+  }).join("") || `<li class="vide-texte">${echapper(t("palmares.aucune"))}</li>`;
   for (const [id, filtre] of [["#palmares-int", estInternational], ["#palmares-nat", (r) => !estInternational(r)]]) {
     const liste = medailles.filter(filtre);
     $(id).innerHTML = liste.length ? liste.map(item).join("") : `<li class="vide">${echapper(t("palmares.aucune"))}</li>`;
@@ -623,7 +633,6 @@ function afficherCalendrier() {
   // Les visiteurs ne voient que les compétitions à venir (ou en cours) ; l'administrateur voit aussi les passées.
   const liste = calendrier.filter((c) => estAdmin || (c.date_fin || c.date_debut) >= aujourdhui);
   section.hidden = !estAdmin && !liste.length;
-  document.querySelector('.nav-sections a[href="#section-calendrier"]').hidden = section.hidden;
   document.querySelector(".duo").classList.toggle("sans-calendrier", section.hidden);
   if (!calendrierDisponible) {
     $("#calendrier-liste").innerHTML = `<li class="vide-texte">${echapper(MESSAGE_SCRIPT)}</li>`;
@@ -747,3 +756,24 @@ afficherBoutonLangue();
 afficherApropos();
 chargerProfil();
 chargerCalendrier();
+
+// ---------- Pages : Accueil, Palmarès, Progression, Résultats, Instagram ----------
+// Chaque page a son adresse (…/#palmares) : on peut la partager ou revenir en arrière.
+
+function afficherPage() {
+  const cible = (location.hash && document.getElementById(location.hash.slice(1))) || $("#accueil");
+  const page = cible.closest("[data-page]") || $("#accueil");
+  const nom = page.dataset.page;
+  const changement = document.body.dataset.ecran !== nom;
+  document.body.dataset.ecran = nom;
+  document.querySelectorAll("[data-page]").forEach((p) => p.classList.toggle("page-active", p === page));
+  document.querySelectorAll(".nav-sections a:not(.nav-nom)").forEach((a) => {
+    const lien = document.getElementById(a.getAttribute("href").slice(1));
+    const actif = lien && (lien.closest("[data-page]") || lien) === page;
+    if (actif) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (cible !== page) cible.scrollIntoView();
+  else if (changement) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", afficherPage);
+afficherPage();

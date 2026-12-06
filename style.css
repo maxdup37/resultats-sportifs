@@ -401,3 +401,48 @@ legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
   .bloc { border-radius: 16px; }
 }
 @media (max-width: 380px) { .epreuves dd { font-size: .78rem; } }
+
+/* ---------- Pages ---------- */
+[data-page]:not(.page-active) { display: none !important; }
+.nav-sections a[aria-current="page"] { color: var(--texte); border-bottom-color: var(--accent); }
+
+/* Sur les autres pages que l'accueil, la bannière devient un bandeau compact. */
+body:not([data-ecran="accueil"]) .hero { padding-bottom: 1.6rem; padding-top: 1.4rem; }
+body:not([data-ecran="accueil"]) :is(.resume, .hero-accroche, .epreuves, .hero-prochaine) { display: none !important; }
+body:not([data-ecran="accueil"]) .hero-photo::before { display: none; }
+body:not([data-ecran="accueil"]) .hero-contenu { flex-direction: row; align-items: center; gap: 1rem; padding-right: 13rem; }
+body:not([data-ecran="accueil"]) .avatar { width: 72px; height: 72px; border-width: 3px; font-size: 1.4rem; }
+body:not([data-ecran="accueil"]) .hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .1rem 0 .2rem; }
+body:not([data-ecran="accueil"]) .liens-entete { font-size: .88rem; }
+@media (max-width: 700px) {
+  body:not([data-ecran="accueil"]) .hero { padding-top: 4rem; }
+  body:not([data-ecran="accueil"]) .hero-contenu { padding-right: 0; }
+  body:not([data-ecran="accueil"]) .avatar { width: 60px; height: 60px; }
+}
+
+/* ---------- Accueil : derniers podiums et raccourcis ---------- */
+.bloc-entete { display: flex; justify-content: space-between; align-items: flex-end; gap: .5rem 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.lien-suite { color: var(--accent); font-weight: 600; text-decoration: none; font-size: .92rem; }
+.lien-suite:hover { text-decoration: underline; }
+.derniers-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .9rem; }
+.podium-carte { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .15rem; padding: 1rem 1.1rem 1.1rem;
+  border-radius: 14px; background: var(--surface-2); border: 1px solid var(--bordure); }
+.podium-carte::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.podium-1::before { background: #f2c94c; } .podium-2::before { background: #cfd6df; } .podium-3::before { background: #d89a6a; }
+.podium-carte .medaille-pastille { width: 42px; height: 42px; font-size: 1.25rem; margin-bottom: .5rem; }
+.podium-carte strong { font-size: 1rem; line-height: 1.25; }
+.podium-carte span { font-size: .85rem; color: var(--texte-doux); }
+.podium-carte .podium-lieu { font-size: .8rem; }
+.raccourcis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-bottom: 1.6rem; }
+.raccourci { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center; padding: 1.1rem 1.2rem; border-radius: 16px;
+  text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--nuit), var(--nuit-2)); box-shadow: 0 10px 30px var(--ombre);
+  transition: transform .15s, box-shadow .15s; }
+.raccourci:hover { transform: translateY(-2px); box-shadow: 0 14px 34px var(--ombre-forte); }
+.raccourci svg { grid-row: span 2; width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.12); color: #9cc0ff; }
+.raccourci strong { font: 700 1.35rem var(--titre); text-transform: uppercase; letter-spacing: .02em; }
+.raccourci span { font-size: .85rem; color: rgba(255,255,255,.75); }
+@media (max-width: 700px) {
+  .podium-carte { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .8rem; padding: .8rem .9rem; }
+  .podium-carte .medaille-pastille { grid-row: span 3; margin: 0; align-self: center; width: 38px; height: 38px; }
+  .derniers-liste { gap: .6rem; }
+}
