@@ -17,7 +17,7 @@ Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir
 - **Graphique de l'évolution des scores** par épreuve (R4, R5, R9), en moyenne par saison ou match par match.
   Survolez le graphique (ou utilisez les flèches du clavier) pour lire les valeurs ; cochez/décochez les épreuves,
   et incluez si besoin les évaluations et stages. Il se met à jour à chaque ajout ou modification.
-- **Tableau des résultats** : 122 résultats importés depuis le fichier Excel (compétitions de 2014 à 2026, évaluations et stages).
+- **Tableau des résultats** : 121 résultats importés depuis le fichier Excel (compétitions de 2014 à 2026, évaluations et stages).
 - **Barre de recherche** : lieu, compétition, saison, observation, score… Elle ne tient pas compte des accents ni des majuscules et surligne les termes trouvés.
 - **Filtres** par épreuve (R4, R5, R9) et par type (compétitions ou autres résultats).
 - **Tri** en cliquant sur les en-têtes de colonnes.

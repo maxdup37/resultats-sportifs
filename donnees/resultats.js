@@ -231,7 +231,7 @@ window.RESULTATS_INITIAUX = [
   "saison": "2015-16",
   "epreuve": "R5",
   "competition": "CdF",
-  "date": "2015-02-13",
+  "date": "2016-02-13",
   "lieu": "Tarbes",
   "titre": "Individuel",
   "clt_match": 2,
@@ -1024,31 +1024,6 @@ window.RESULTATS_INITIAUX = [
   "score": 610.8,
   "score_finale": null,
   "id": 41
- },
- {
-  "section": "Compétition",
-  "categorie": "Sénior",
-  "saison": "2021-22",
-  "epreuve": "R9",
-  "competition": "CDép",
-  "date": "2022-06-10",
-  "lieu": "Châteauroux",
-  "titre": "Individuel",
-  "clt_match": 1,
-  "finale": "N",
-  "clt_final": null,
-  "observation": "Résultat coupe du monde",
-  "series": [
-   100.4,
-   101.3,
-   102.3,
-   101.7,
-   102.1,
-   102.3
-  ],
-  "score": 610.1,
-  "score_finale": null,
-  "id": 42
  },
  {
   "section": "Compétition",
