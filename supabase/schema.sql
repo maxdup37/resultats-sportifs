@@ -46,5 +46,12 @@ create policy "modification administrateur" on public.resultats for update to au
 drop policy if exists "suppression administrateur" on public.resultats;
 create policy "suppression administrateur" on public.resultats for delete to authenticated using (public.est_administrateur());
 
+-- Droits d'accès de l'API (les nouveaux projets Supabase ne les donnent plus automatiquement).
+-- Les règles ci-dessus (row level security) restent appliquées par-dessus.
+grant usage on schema public to anon, authenticated;
+grant select on public.resultats to anon, authenticated;
+grant insert, update, delete on public.resultats to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- Permet à la page de savoir si la personne connectée est administrateur.
 grant execute on function public.est_administrateur() to anon, authenticated;

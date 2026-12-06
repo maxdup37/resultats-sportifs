@@ -21,7 +21,7 @@ async function chargerResultats() {
   $("#compteur").textContent = "Chargement des résultats…";
   const { data, error } = await base.from("resultats").select("*").order("date", { ascending: false, nullsFirst: false });
   if (error) {
-    afficherMessage("Impossible de charger les résultats. Vérifiez votre connexion internet et rechargez la page.", "erreur");
+    afficherMessage(`Impossible de charger les résultats. Vérifiez votre connexion internet et rechargez la page. (Détail : ${error.message || error.code || "inconnu"})`, "erreur");
     $("#compteur").textContent = "";
     return;
   }
