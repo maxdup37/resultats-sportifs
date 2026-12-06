@@ -115,17 +115,17 @@ function afficherTableau() {
   corpsTableau.innerHTML = liste.map((r) => {
     const clt = (v) => (v == null ? "" : `<span class="medaille ${v <= 3 ? "medaille-" + v : ""}">${v}</span>`);
     return `<tr>
-      <td>${s(formatDate(r.date))}</td>
-      <td>${s(r.saison)}</td>
-      <td>${r.epreuve ? `<span class="badge">${s(r.epreuve)}</span>` : ""}</td>
-      <td>${s(r.competition)}</td>
-      <td>${s(r.lieu)}</td>
-      <td>${s(r.titre === "Equipe" ? "Équipe" : r.titre)}</td>
-      <td class="num">${s(formatScore(r.score))}</td>
-      <td class="num">${clt(r.clt_match)}</td>
-      <td class="num">${clt(r.clt_final)}</td>
-      <td class="observation">${s(r.observation)}</td>
-      <td class="admin-seulement"><div class="actions">
+      <td class="c-date" data-l="Date">${s(formatDate(r.date))}</td>
+      <td class="c-saison" data-l="Saison">${s(r.saison)}</td>
+      <td class="c-epreuve" data-l="Épreuve">${r.epreuve ? `<span class="badge">${s(r.epreuve)}</span>` : ""}</td>
+      <td class="c-competition">${s(r.competition)}</td>
+      <td class="c-lieu" data-l="Lieu">${s(r.lieu)}</td>
+      <td class="c-type" data-l="Type">${s(r.titre === "Equipe" ? "Équipe" : r.titre)}</td>
+      <td class="num" data-l="Score">${s(formatScore(r.score))}</td>
+      <td class="num" data-l="Résultat match">${clt(r.clt_match)}</td>
+      <td class="num" data-l="Résultat finale">${clt(r.clt_final)}</td>
+      <td class="observation" data-l="Observation">${s(r.observation)}</td>
+      <td class="admin-seulement c-actions"><div class="actions">
         <button data-modifier="${r.id}" aria-label="Modifier" title="Modifier">✎</button>
         <button data-supprimer="${r.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
       </div></td>

@@ -154,3 +154,26 @@ body:not(.admin) .admin-seulement { display: none !important; }
 td.admin-seulement, th.admin-seulement { position: sticky; right: 0; background: var(--surface); box-shadow: -1px 0 0 var(--bordure); }
 th.admin-seulement { background: #eef1f5; z-index: 1; }
 tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
+
+/* ---------- Téléphone : chaque résultat devient une fiche ---------- */
+@media (max-width: 700px) {
+  .tableau-conteneur { background: none; border: 0; overflow: visible; }
+  table, tbody { display: block; }
+  thead { display: none; }
+  tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem;
+    background: var(--surface); border: 1px solid var(--bordure); border-radius: 10px;
+    padding: .7rem .9rem; margin-bottom: .6rem;
+  }
+  tbody tr:hover { background: var(--surface); }
+  td { grid-column: 1; display: block; border: 0; padding: .12rem 0; white-space: normal; text-align: left; font-size: .92rem; }
+  td[data-l] { padding-left: 8.7em; }
+  td.num { text-align: left; }
+  td[data-l]::before { content: attr(data-l); float: left; width: 8.2em; margin-left: -8.7em; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
+  td:empty { display: none; }
+  td.c-competition { order: -1; font-weight: 700; font-size: 1rem; padding-bottom: .3rem; }
+  td.observation { min-width: 0; max-width: none; }
+  td.c-actions { grid-column: 2; grid-row: 1 / span 3; position: static; box-shadow: none; background: none; align-self: start; }
+  tbody tr:hover td.admin-seulement { background: none; }
+  td.vide { display: block; grid-column: 1 / -1; }
+}
