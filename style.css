@@ -282,3 +282,58 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
 .medaille-fond-2 { background: #cfd6df; }
 .medaille-fond-3 { background: #d89a6a; }
 .palmares-liste .vide { color: var(--texte-doux); font-size: .9rem; padding: .5rem 0; }
+
+/* ---------- Présentation et prochaines compétitions ---------- */
+.haut-de-page { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; margin-bottom: 1.5rem; }
+.haut-de-page.sans-calendrier { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 800px) { .haut-de-page { grid-template-columns: minmax(0, 1fr); } }
+.apropos, .calendrier, .instagram { background: var(--surface); border: 1px solid var(--bordure); border-radius: 10px; padding: 1rem 1.2rem 1.2rem; }
+.apropos { display: flex; gap: 1.1rem; align-items: flex-start; }
+.apropos h2, .calendrier h2, .instagram h2 { margin: 0; font-size: 1.1rem; }
+.avatar { flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: grid; place-items: center;
+  background: var(--accent-fond); color: var(--accent); font-weight: 800; font-size: 1.8rem; border: 1px solid var(--bordure); }
+.apropos-texte { min-width: 0; }
+.apropos-texte p { margin: .45rem 0 0; line-height: 1.5; }
+@media (max-width: 480px) { .avatar { width: 64px; height: 64px; font-size: 1.3rem; } .apropos { gap: .8rem; } }
+.apropos .lien, .calendrier .lien { padding-left: 0; margin-top: .4rem; }
+
+.calendrier-liste { list-style: none; margin: .6rem 0 0; padding: 0; }
+.calendrier-liste li { display: flex; gap: .8rem; align-items: flex-start; padding: .55rem 0; border-bottom: 1px solid var(--bordure); }
+.calendrier-liste li:last-child { border-bottom: 0; }
+.calendrier-liste li.passee { opacity: .55; }
+.calendrier-date { flex: none; width: 3.2rem; text-align: center; border-radius: 8px; background: var(--accent-fond); color: var(--accent);
+  font-size: .75rem; text-transform: uppercase; font-weight: 600; padding: .3rem 0 .35rem; line-height: 1.1; }
+.calendrier-date strong { display: block; font-size: 1.3rem; }
+.calendrier-texte { display: flex; flex-direction: column; gap: .1rem; min-width: 0; flex: 1; }
+.calendrier-texte > span { font-size: .85rem; color: var(--texte-doux); }
+.calendrier-delai { display: inline-block; margin-left: .3rem; padding: 0 .45rem; border-radius: 999px; background: var(--entete-tableau); color: var(--texte); font-size: .78rem; }
+.calendrier-note { font-style: italic; }
+.vide-texte { color: var(--texte-doux); font-size: .9rem; }
+.calendrier-liste .vide-texte { display: block; border: 0; }
+
+/* ---------- Instagram ---------- */
+.instagram { margin-top: 1.5rem; }
+.instagram-entete { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.instagram-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1rem; margin-top: .8rem; align-items: start; }
+.instagram-grille .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+.instagram-grille blockquote.instagram-media { border: 1px solid var(--bordure); border-radius: 8px; padding: 1rem; }
+
+/* ---------- En-tête : langue et partage ---------- */
+.bouton-icone { display: inline-flex; align-items: center; gap: .35rem; }
+.bouton-icone svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Fenêtres ajoutées ---------- */
+.petit-dialogue { width: min(400px, 95vw); }
+.partage { padding: 1.4rem 1.5rem; text-align: center; }
+.partage h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+.qr { display: block; margin: 0 auto; width: 220px; height: 220px; border-radius: 8px; border: 1px solid var(--bordure); }
+.partage .aide { margin: .7rem 0 .3rem; }
+.partage-lien { margin: 0 0 1rem; font-weight: 600; color: var(--accent); word-break: break-all; user-select: all; }
+.partage .boutons { justify-content: center; }
+a.bouton { text-decoration: none; display: inline-block; }
+.formulaire-simple { padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: .8rem; }
+.formulaire-simple h2 { margin: 0; font-size: 1.25rem; }
+.formulaire-simple label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: var(--texte-doux); }
+.formulaire-simple .aide, .formulaire-simple .actions-formulaire { margin: 0; }
+textarea { font: inherit; font-size: .95rem; padding: .5rem .7rem; border-radius: 8px; border: 1px solid var(--bordure); background: var(--surface); color: var(--texte); resize: vertical; }
+@media (max-width: 480px) { .compte button { padding: .4rem .6rem; font-size: .88rem; } }

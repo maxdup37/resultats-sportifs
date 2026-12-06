@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1f5fbf">
-  <link rel="stylesheet" href="style.css?v=2026-12-06-4">
+  <link rel="stylesheet" href="style.css?v=2026-12-06-5">
   <script>
     // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
     (function () {
@@ -30,41 +30,60 @@
 <body>
   <header class="entete">
     <div>
-      <h1>Résultats para-tir</h1>
-      <p class="sous-titre">Maxence Dupont · Tireur para-tir, catégorie SH2</p>
+      <h1 data-i18n="entete.titre">Résultats para-tir</h1>
+      <p class="sous-titre" data-i18n="entete.sous-titre">Maxence Dupont · Tireur para-tir, catégorie SH2</p>
       <a class="lien-instagram" href="https://www.instagram.com/maxence.tirsportif/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@maxence.tirsportif</span></a>
     </div>
     <dl class="epreuves">
-      <div><dt>R4</dt><dd>10 m carabine à air, debout</dd></div>
-      <div><dt>R5</dt><dd>10 m carabine à air, couché</dd></div>
-      <div><dt>R9</dt><dd>50 m carabine, couché</dd></div>
+      <div><dt>R4</dt><dd data-i18n="epreuve.R4">10 m carabine à air, debout</dd></div>
+      <div><dt>R5</dt><dd data-i18n="epreuve.R5">10 m carabine à air, couché</dd></div>
+      <div><dt>R9</dt><dd data-i18n="epreuve.R9">50 m carabine, couché</dd></div>
     </dl>
     <div class="compte">
       <button id="btn-theme" class="bouton-theme" type="button" aria-label="Changer de mode">
         <svg id="icone-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
         <span id="texte-theme"></span>
       </button>
+      <button id="btn-langue" type="button" lang="en" data-i18n="langue.bouton" data-i18n-aria="langue.aria">English</button>
+      <button id="btn-partager" type="button" class="bouton-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="partage.bouton">Partager</span></button>
       <span id="compte-etat" class="compte-etat"></span>
-      <button id="btn-connexion">Se connecter</button>
-      <button id="btn-deconnexion" hidden>Se déconnecter</button>
+      <button id="btn-connexion" data-i18n="compte.connexion">Se connecter</button>
+      <button id="btn-deconnexion" data-i18n="compte.deconnexion" hidden>Se déconnecter</button>
     </div>
   </header>
 
   <main>
     <p id="message" class="message" role="status" aria-live="polite" hidden></p>
 
-    <section class="resume" id="resume" aria-label="Résumé"></section>
+    <div class="haut-de-page">
+      <section class="apropos" aria-labelledby="titre-apropos">
+        <div class="avatar" id="avatar" aria-hidden="true">MD</div>
+        <div class="apropos-texte">
+          <h2 id="titre-apropos" data-i18n="apropos.titre">À propos</h2>
+          <div id="apropos-contenu"></div>
+          <button type="button" class="lien admin-seulement" id="btn-modifier-apropos" data-i18n="apropos.modifier">✎ Modifier la présentation</button>
+        </div>
+      </section>
+
+      <section class="calendrier" id="section-calendrier" aria-labelledby="titre-calendrier" hidden>
+        <h2 id="titre-calendrier" data-i18n="calendrier.titre">Prochaines compétitions</h2>
+        <ul class="calendrier-liste" id="calendrier-liste"></ul>
+        <button type="button" class="lien admin-seulement" id="btn-ajouter-calendrier" data-i18n="calendrier.ajouter">+ Ajouter une compétition</button>
+      </section>
+    </div>
+
+    <section class="resume" id="resume" data-i18n-aria="resume.aria" aria-label="Résumé"></section>
 
     <section class="palmares" aria-labelledby="titre-palmares">
-      <h2 id="titre-palmares">Palmarès</h2>
-      <p class="palmares-sous-titre">Podiums au Championnat de France et en compétition internationale WSPS</p>
+      <h2 id="titre-palmares" data-i18n="palmares.titre">Palmarès</h2>
+      <p class="palmares-sous-titre" data-i18n="palmares.sous-titre">Podiums au Championnat de France et en compétition internationale WSPS</p>
       <div class="palmares-colonnes">
         <div>
-          <h3>International</h3>
+          <h3 data-i18n="palmares.international">International</h3>
           <ol class="palmares-liste" id="palmares-int"></ol>
         </div>
         <div>
-          <h3>National</h3>
+          <h3 data-i18n="palmares.national">National</h3>
           <ol class="palmares-liste" id="palmares-nat"></ol>
         </div>
       </div>
@@ -73,51 +92,51 @@
     <section class="carte-graphique" aria-labelledby="titre-graphique">
       <div class="graphique-entete">
         <div>
-          <h2 id="titre-graphique">Évolution des scores</h2>
-          <p class="graphique-sous-titre">Score total des matchs individuels (6 séries), par épreuve</p>
+          <h2 id="titre-graphique" data-i18n="graphique.titre">Évolution des scores</h2>
+          <p class="graphique-sous-titre" data-i18n="graphique.sous-titre">Score total des matchs individuels (6 séries), par épreuve</p>
         </div>
         <div class="graphique-commandes">
-          <div class="segmente" role="radiogroup" aria-label="Vue">
-            <label><input type="radio" name="vue-graphique" value="saison" checked><span>Moyenne par saison</span></label>
-            <label><input type="radio" name="vue-graphique" value="match"><span>Chaque match</span></label>
+          <div class="segmente" role="radiogroup" data-i18n-aria="graphique.vue" aria-label="Vue">
+            <label><input type="radio" name="vue-graphique" value="saison" checked><span data-i18n="graphique.vue-saison">Moyenne par saison</span></label>
+            <label><input type="radio" name="vue-graphique" value="match"><span data-i18n="graphique.vue-match">Chaque match</span></label>
           </div>
-          <div class="saisons" role="group" aria-label="Saisons affichées">
-            <label>Saisons de <select id="graphique-saison-debut"></select></label>
-            <label>à <select id="graphique-saison-fin"></select></label>
-            <button type="button" id="graphique-saisons-tout" class="lien">Toutes</button>
+          <div class="saisons" role="group" data-i18n-aria="graphique.saisons-aria" aria-label="Saisons affichées">
+            <label><span data-i18n="graphique.saisons-de">Saisons de</span> <select id="graphique-saison-debut"></select></label>
+            <label><span data-i18n="graphique.saisons-a">à</span> <select id="graphique-saison-fin"></select></label>
+            <button type="button" id="graphique-saisons-tout" class="lien" data-i18n="graphique.saisons-tout">Toutes</button>
           </div>
-          <label class="case"><input type="checkbox" id="graphique-autres"> Inclure évaluations et stages</label>
+          <label class="case"><input type="checkbox" id="graphique-autres"> <span data-i18n="graphique.autres">Inclure évaluations et stages</span></label>
         </div>
       </div>
-      <div class="legende" aria-label="Épreuves affichées">
-        <label class="case"><input type="checkbox" data-serie="R4" checked><span class="cle-ligne" style="background:var(--serie-1)"></span>R4 · 10 m debout</label>
-        <label class="case"><input type="checkbox" data-serie="R5" checked><span class="cle-ligne" style="background:var(--serie-2)"></span>R5 · 10 m couché</label>
-        <label class="case"><input type="checkbox" data-serie="R9" checked><span class="cle-ligne" style="background:var(--serie-3)"></span>R9 · 50 m couché</label>
+      <div class="legende" data-i18n-aria="graphique.legende-aria" aria-label="Épreuves affichées">
+        <label class="case"><input type="checkbox" data-serie="R4" checked><span class="cle-ligne" style="background:var(--serie-1)"></span><span data-i18n="serie.R4">R4 · 10 m debout</span></label>
+        <label class="case"><input type="checkbox" data-serie="R5" checked><span class="cle-ligne" style="background:var(--serie-2)"></span><span data-i18n="serie.R5">R5 · 10 m couché</span></label>
+        <label class="case"><input type="checkbox" data-serie="R9" checked><span class="cle-ligne" style="background:var(--serie-3)"></span><span data-i18n="serie.R9">R9 · 50 m couché</span></label>
       </div>
       <div id="graphique" class="graphique">
         <div id="graphique-infobulle" class="infobulle" hidden></div>
       </div>
     </section>
 
-    <section class="barre-outils" aria-label="Recherche et filtres">
-      <input type="search" id="recherche" placeholder="Rechercher (lieu, compétition, saison, observation…)" aria-label="Rechercher">
-      <select id="filtre-epreuve" aria-label="Filtrer par épreuve">
-        <option value="">Toutes les épreuves</option>
+    <section class="barre-outils" data-i18n-aria="outils.aria" aria-label="Recherche et filtres">
+      <input type="search" id="recherche" placeholder="Rechercher (lieu, compétition, saison…)" data-i18n-placeholder="outils.recherche" data-i18n-aria="outils.recherche-aria" aria-label="Rechercher">
+      <select id="filtre-epreuve" data-i18n-aria="outils.epreuve-aria" aria-label="Filtrer par épreuve">
+        <option value="" data-i18n="outils.epreuves-toutes">Toutes les épreuves</option>
         <option>R4</option><option>R5</option><option>R9</option>
       </select>
-      <select id="filtre-section" aria-label="Filtrer par type">
-        <option value="">Tous les résultats</option>
-        <option value="Compétition">Compétitions</option>
-        <option value="Autre">Autres (évaluations, stages…)</option>
+      <select id="filtre-section" data-i18n-aria="outils.section-aria" aria-label="Filtrer par type">
+        <option value="" data-i18n="outils.section-tous">Tous les résultats</option>
+        <option value="Compétition" data-i18n="outils.section-competitions">Compétitions</option>
+        <option value="Autre" data-i18n="outils.section-autres">Autres (évaluations, stages…)</option>
       </select>
       <button class="principal admin-seulement" id="btn-ajouter">+ Ajouter un résultat</button>
     </section>
 
     <div class="ligne-compteur">
       <p class="compteur" id="compteur"></p>
-      <div class="segmente" id="choix-vue" role="radiogroup" aria-label="Affichage des résultats">
-        <label><input type="radio" name="vue-resultats" value="fiches"><span>Fiches</span></label>
-        <label><input type="radio" name="vue-resultats" value="tableau"><span>Tableau</span></label>
+      <div class="segmente" id="choix-vue" role="radiogroup" data-i18n-aria="vue.aria" aria-label="Affichage des résultats">
+        <label><input type="radio" name="vue-resultats" value="fiches"><span data-i18n="vue.fiches">Fiches</span></label>
+        <label><input type="radio" name="vue-resultats" value="tableau"><span data-i18n="vue.tableau">Tableau</span></label>
       </div>
     </div>
 
@@ -125,35 +144,43 @@
       <table id="tableau">
         <thead>
           <tr>
-            <th data-tri="date">Date</th>
-            <th data-tri="saison">Saison</th>
-            <th data-tri="epreuve">Épreuve</th>
-            <th data-tri="competition">Compétition</th>
-            <th data-tri="lieu">Lieu</th>
-            <th data-tri="titre">Type</th>
-            <th data-tri="score" class="num">Score</th>
-            <th>Séries</th>
-            <th data-tri="clt_match" class="num">Résultat match</th>
-            <th data-tri="clt_final" class="num">Résultat finale</th>
-            <th data-tri="score_finale" class="num">Score finale</th>
-            <th class="admin-seulement">Observation</th>
-            <th class="admin-seulement"><span class="visuellement-cache">Actions</span></th>
+            <th data-tri="date" data-i18n="col.date">Date</th>
+            <th data-tri="saison" data-i18n="col.saison">Saison</th>
+            <th data-tri="epreuve" data-i18n="col.epreuve">Épreuve</th>
+            <th data-tri="competition" data-i18n="col.competition">Compétition</th>
+            <th data-tri="lieu" data-i18n="col.lieu">Lieu</th>
+            <th data-tri="titre" data-i18n="col.type">Type</th>
+            <th data-tri="score" class="num" data-i18n="col.score">Score</th>
+            <th data-i18n="col.series">Séries</th>
+            <th data-tri="clt_match" class="num" data-i18n="col.clt_match">Résultat match</th>
+            <th data-tri="clt_final" class="num" data-i18n="col.clt_final">Résultat finale</th>
+            <th data-tri="score_finale" class="num" data-i18n="col.score_finale">Score finale</th>
+            <th class="admin-seulement" data-i18n="col.observation">Observation</th>
+            <th class="admin-seulement"><span class="visuellement-cache" data-i18n="col.actions">Actions</span></th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
 
-    <section class="sauvegarde" aria-label="Export des données">
-      <p>Les résultats sont enregistrés en ligne : chaque modification est visible immédiatement sur tous les appareils.</p>
+    <section class="instagram" id="section-instagram" aria-labelledby="titre-instagram" hidden>
+      <div class="instagram-entete">
+        <h2 id="titre-instagram" data-i18n="instagram.titre">Sur Instagram</h2>
+        <button type="button" class="lien admin-seulement" id="btn-gerer-instagram" data-i18n="instagram.gerer">✎ Choisir les publications</button>
+      </div>
+      <div class="instagram-grille" id="instagram-grille"></div>
+    </section>
+
+    <section class="sauvegarde" data-i18n-aria="export.aria" aria-label="Export des données">
+      <p data-i18n="export.texte">Les résultats sont enregistrés en ligne : chaque modification est visible immédiatement sur tous les appareils.</p>
       <div class="boutons">
-        <button id="btn-exporter-csv">Exporter (CSV pour Excel)</button>
+        <button id="btn-exporter-csv" data-i18n="export.bouton">Exporter (CSV pour Excel)</button>
       </div>
     </section>
   </main>
 
   <footer class="pied">
-    <p>Suivez mes compétitions sur Instagram :
+    <p><span data-i18n="pied.instagram">Suivez mes compétitions sur Instagram :</span>
       <a class="lien-instagram" href="https://www.instagram.com/maxence.tirsportif/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@maxence.tirsportif</span></a>
     </p>
   </footer>
@@ -221,9 +248,71 @@
     </form>
   </dialog>
 
+  <dialog id="partage-dialogue" class="petit-dialogue">
+    <div class="partage">
+      <h2 data-i18n="partage.titre">Partager le site</h2>
+      <img src="qr-code.svg" width="220" height="220" class="qr" data-i18n-alt="partage.qr-alt" alt="QR code du site">
+      <p class="aide" data-i18n="partage.texte">Scannez ce QR code avec l'appareil photo d'un téléphone pour ouvrir le site.</p>
+      <p class="partage-lien" id="partage-lien">maxdup37.github.io/resultats-sportifs</p>
+      <div class="boutons">
+        <button type="button" class="principal" id="btn-partage-envoyer" data-i18n="partage.envoyer" hidden>Envoyer…</button>
+        <button type="button" id="btn-partage-copier" data-i18n="partage.copier">Copier le lien</button>
+        <a class="bouton" href="qr-code.png" download="qr-code-resultats-paratir.png" data-i18n="partage.telecharger">Télécharger le QR code</a>
+      </div>
+      <div class="actions-formulaire">
+        <button type="button" id="btn-partage-fermer" data-i18n="partage.fermer">Fermer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="apropos-dialogue">
+    <form id="apropos-formulaire" class="formulaire-simple">
+      <h2>Modifier la présentation</h2>
+      <label>Texte en français <textarea name="fr" rows="6"></textarea></label>
+      <label>Texte en anglais (version English) <textarea name="en" rows="6"></textarea></label>
+      <p class="aide">Laissez une ligne vide pour faire un nouveau paragraphe. Si le texte anglais est vide, le texte français est affiché.</p>
+      <div class="actions-formulaire">
+        <button type="button" data-fermer>Annuler</button>
+        <button type="submit" class="principal">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="instagram-dialogue">
+    <form id="instagram-formulaire" class="formulaire-simple">
+      <h2>Publications Instagram affichées</h2>
+      <label>Liens des publications, un par ligne <textarea name="liens" rows="6" placeholder="https://www.instagram.com/p/…"></textarea></label>
+      <p class="aide">Sur Instagram, ouvrez la publication, touchez « … » puis « Copier le lien », et collez-le ici. Les publications s'affichent dans cet ordre.</p>
+      <p class="erreur" id="instagram-erreur" hidden></p>
+      <div class="actions-formulaire">
+        <button type="button" data-fermer>Annuler</button>
+        <button type="submit" class="principal">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="calendrier-dialogue">
+    <form id="calendrier-formulaire" class="formulaire-simple">
+      <h2 id="calendrier-formulaire-titre">Ajouter une compétition</h2>
+      <div class="grille">
+        <label>Compétition <input name="competition" required placeholder="Championnat de France"></label>
+        <label>Lieu <input name="lieu"></label>
+        <label>Début <input type="date" name="date_debut" required></label>
+        <label>Fin (facultatif) <input type="date" name="date_fin"></label>
+        <label>Épreuves <input name="epreuves" placeholder="R4, R5"></label>
+        <label>Note (facultatif) <input name="note"></label>
+      </div>
+      <div class="actions-formulaire">
+        <button type="button" data-fermer>Annuler</button>
+        <button type="submit" class="principal">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="config.js?v=2026-12-06-4"></script>
-  <script src="graphique.js?v=2026-12-06-4"></script>
-  <script src="app.js?v=2026-12-06-4"></script>
+  <script src="i18n.js?v=2026-12-06-5"></script>
+  <script src="config.js?v=2026-12-06-5"></script>
+  <script src="graphique.js?v=2026-12-06-5"></script>
+  <script src="app.js?v=2026-12-06-5"></script>
 </body>
 </html>

@@ -23,11 +23,11 @@ let chargementFait = false;
 
 async function chargerResultats() {
   chargementFait = true;
-  $("#compteur").textContent = "Chargement des résultats…";
+  $("#compteur").textContent = t("compteur.chargement");
   const { data, error } = await base.from("resultats").select(estAdmin ? "*" : COLONNES_PUBLIQUES)
     .order("date", { ascending: false, nullsFirst: false });
   if (error) {
-    afficherMessage(`Impossible de charger les résultats. Vérifiez votre connexion internet et rechargez la page. (Détail : ${error.message || error.code || "inconnu"})`, "erreur");
+    afficherMessage(t("erreur.chargement", { d: error.message || error.code || "?" }), "erreur");
     $("#compteur").textContent = "";
     return;
   }
@@ -82,7 +82,7 @@ function surligner(texte, termes) {
 }
 
 const formatDate = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
-const formatScore = (n) => (n == null ? "" : Number(n).toFixed(1).replace(".", ","));
+const formatScore = (n) => (n == null ? "" : nombreTexte(n));
 const classementFinal = (r) => r.clt_final ?? (r.finale === "O" ? null : r.clt_match);
 
 // ---------- Affichage ----------
@@ -92,7 +92,7 @@ function seriesHtml(series) {
   const valeurs = (series || []).map((v) => (v == null ? null : Number(v)));
   if (!valeurs.some((v) => v != null)) return "";
   const max = Math.max(...valeurs.filter((v) => v != null));
-  return `<span class="series" aria-label="Séries : ${valeurs.map((v) => (v == null ? "vide" : formatScore(v))).join(", ")}">${
+  return `<span class="series" aria-label="${echapper(t("series.aria", { v: valeurs.map((v) => (v == null ? t("series.vide") : formatScore(v))).join(langue === "fr" ? " ; " : ", ") }))}">${
     valeurs.map((v) => (v == null ? '<span class="vide-serie">–</span>'
       : `<span${v === max ? ' class="max"' : ""}>${formatScore(v)}</span>`)).join("")}</span>`;
 }
@@ -122,27 +122,27 @@ function resultatsFiltres() {
 
 function afficherTableau() {
   const { liste, termes } = resultatsFiltres();
-  $("#compteur").textContent = `${liste.length} résultat${liste.length > 1 ? "s" : ""} affiché${liste.length > 1 ? "s" : ""} sur ${resultats.length}`;
+  $("#compteur").textContent = tn("compteur.texte", liste.length, { total: resultats.length });
   if (!liste.length) {
-    corpsTableau.innerHTML = `<tr><td colspan="13" class="vide">Aucun résultat ne correspond à la recherche.</td></tr>`;
+    corpsTableau.innerHTML = `<tr><td colspan="13" class="vide">${echapper(t("tableau.aucun"))}</td></tr>`;
     return;
   }
   const s = (t) => surligner(t, termes);
   corpsTableau.innerHTML = liste.map((r) => {
     const clt = (v) => (v == null ? "" : `<span class="medaille ${v <= 3 ? "medaille-" + v : ""}">${v}</span>`);
     return `<tr>
-      <td class="c-date" data-l="Date">${s(formatDate(r.date))}</td>
-      <td class="c-saison" data-l="Saison">${s(r.saison)}</td>
-      <td class="c-epreuve" data-l="Épreuve">${r.epreuve ? `<span class="badge">${s(r.epreuve)}</span>` : ""}</td>
+      <td class="c-date" data-l="${t("col.date")}">${s(formatDate(r.date))}</td>
+      <td class="c-saison" data-l="${t("col.saison")}">${s(r.saison)}</td>
+      <td class="c-epreuve" data-l="${t("col.epreuve")}">${r.epreuve ? `<span class="badge">${s(r.epreuve)}</span>` : ""}</td>
       <td class="c-competition">${s(r.competition)}</td>
-      <td class="c-lieu" data-l="Lieu">${s(r.lieu)}</td>
-      <td class="c-type" data-l="Type">${s(r.titre === "Equipe" ? "Équipe" : r.titre)}</td>
-      <td class="num" data-l="Score">${s(formatScore(r.score))}</td>
-      <td class="c-series" data-l="Séries">${seriesHtml(r.series)}</td>
-      <td class="num" data-l="Résultat match">${clt(r.clt_match)}</td>
-      <td class="num" data-l="Résultat finale">${clt(r.clt_final)}</td>
-      <td class="num" data-l="Score finale">${s(formatScore(r.score_finale))}</td>
-      <td class="observation admin-seulement" data-l="Observation">${s(r.observation)}</td>
+      <td class="c-lieu" data-l="${t("col.lieu")}">${s(r.lieu)}</td>
+      <td class="c-type" data-l="${t("col.type")}">${s(nomType(r.titre))}</td>
+      <td class="num" data-l="${t("col.score")}">${s(formatScore(r.score))}</td>
+      <td class="c-series" data-l="${t("col.series")}">${seriesHtml(r.series)}</td>
+      <td class="num" data-l="${t("col.clt_match")}">${clt(r.clt_match)}</td>
+      <td class="num" data-l="${t("col.clt_final")}">${clt(r.clt_final)}</td>
+      <td class="num" data-l="${t("col.score_finale")}">${s(formatScore(r.score_finale))}</td>
+      <td class="observation admin-seulement" data-l="${t("col.observation")}">${s(r.observation)}</td>
       <td class="admin-seulement c-actions"><div class="actions">
         <button data-modifier="${r.id}" aria-label="Modifier" title="Modifier">✎</button>
         <button data-supprimer="${r.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
@@ -163,14 +163,9 @@ const estInternational = (r) => r.competition.startsWith("WSPS");
 
 // ---------- Palmarès ----------
 
-const NOMS_COMPETITIONS = {
-  "CdF": "Championnat de France",
-  "WSPS WC": "Coupe du monde WSPS",
-  "WSPS WCS": "Championnat du monde WSPS",
-  "WSPS ECS": "Championnat d'Europe WSPS",
-  "WSPS Grand prix": "Grand Prix WSPS",
-};
-const MEDAILLES = { 1: "Or", 2: "Argent", 3: "Bronze" };
+// Noms complets des compétitions connues (CdF, WSPS…) ; les autres restent tels quels.
+const nomCompetition = (code) => (TEXTES.fr["competition." + code] ? t("competition." + code) : code);
+const nomType = (titre) => (TEXTES.fr["type." + titre] ? t("type." + titre) : titre);
 
 function afficherPalmares() {
   const medailles = resultats
@@ -178,18 +173,18 @@ function afficherPalmares() {
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const item = (r) => {
     const place = classementFinal(r);
-    const details = [r.epreuve, r.titre === "Equipe" ? "Équipe" : "Individuel", r.lieu, formatDate(r.date)].filter(Boolean);
+    const details = [r.epreuve, nomType(r.titre), r.lieu, formatDate(r.date)].filter(Boolean);
     return `<li>
-      <span class="medaille-pastille medaille-fond-${place}" aria-label="Médaille d'${MEDAILLES[place].toLowerCase()}">${place}</span>
+      <span class="medaille-pastille medaille-fond-${place}" aria-label="${echapper(t("medaille.aria", { m: t("medaille." + place) }))}">${place}</span>
       <span class="palmares-texte">
-        <strong>${echapper(NOMS_COMPETITIONS[r.competition] || r.competition)}</strong>
-        <span>${MEDAILLES[place]} · ${details.map(echapper).join(" · ")}</span>
+        <strong>${echapper(nomCompetition(r.competition))}</strong>
+        <span>${echapper(t("medaille." + place))} · ${details.map(echapper).join(" · ")}</span>
       </span>
     </li>`;
   };
   for (const [id, filtre] of [["#palmares-int", estInternational], ["#palmares-nat", (r) => !estInternational(r)]]) {
     const liste = medailles.filter(filtre);
-    $(id).innerHTML = liste.length ? liste.map(item).join("") : `<li class="vide">Aucune médaille pour l'instant.</li>`;
+    $(id).innerHTML = liste.length ? liste.map(item).join("") : `<li class="vide">${echapper(t("palmares.aucune"))}</li>`;
   }
 }
 
@@ -201,16 +196,16 @@ function afficherResume() {
   const [natO, natA, natB] = compte((r) => !estInternational(r));
   const [intO, intA, intB] = compte(estInternational);
   const cartes = [
-    { libelle: "Résultats enregistrés", valeur: resultats.length, detail: `${competitions.length} en compétition` },
-    { libelle: "Médailles", valeur: or + argent + bronze, detail: `${or} or · ${argent} argent · ${bronze} bronze` },
-    { libelle: "Médailles nationales (CdF)", valeur: natO + natA + natB, detail: `${natO} or · ${natA} argent · ${natB} bronze` },
-    { libelle: "Médailles internationales", valeur: intO + intA + intB, detail: `${intO} or · ${intA} argent · ${intB} bronze` },
+    { libelle: t("resume.resultats"), valeur: resultats.length, detail: t("resume.en-competition", { n: competitions.length }) },
+    { libelle: t("resume.medailles"), valeur: or + argent + bronze, detail: t("resume.detail-medailles", { o: or, a: argent, b: bronze }) },
+    { libelle: t("resume.nationales"), valeur: natO + natA + natB, detail: t("resume.detail-medailles", { o: natO, a: natA, b: natB }) },
+    { libelle: t("resume.internationales"), valeur: intO + intA + intB, detail: t("resume.detail-medailles", { o: intO, a: intA, b: intB }) },
   ];
   for (const ep of EPREUVES) {
     const meilleur = competitions.filter((r) => r.titre === "Individuel" && r.score != null && r.epreuve === ep)
       .sort((a, b) => b.score - a.score)[0];
     if (meilleur) cartes.push({
-      libelle: `Record ${ep} en compétition`, valeur: formatScore(meilleur.score),
+      libelle: t("resume.record", { ep }), valeur: formatScore(meilleur.score),
       detail: `${meilleur.competition} · ${meilleur.lieu}${meilleur.date ? " · " + formatDate(meilleur.date) : ""}`,
     });
   }
@@ -378,8 +373,8 @@ const ICONES_THEME = {
 function appliquerTheme(theme, enregistrer) {
   document.documentElement.dataset.theme = theme;
   $("#icone-theme").innerHTML = ICONES_THEME[theme];
-  $("#texte-theme").textContent = theme === "dark" ? "Mode clair" : "Mode sombre";
-  $("#btn-theme").setAttribute("aria-label", theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre");
+  $("#texte-theme").textContent = t(theme === "dark" ? "theme.clair" : "theme.sombre");
+  $("#btn-theme").setAttribute("aria-label", t(theme === "dark" ? "theme.aria-clair" : "theme.aria-sombre"));
   if (enregistrer) { try { localStorage.setItem("theme", theme); } catch (e) { /* navigation privée */ } }
 }
 
@@ -413,7 +408,17 @@ async function mettreAJourCompte(session) {
   if (!chargementFait || changement) chargerResultats();
   $("#btn-connexion").hidden = !!session;
   $("#btn-deconnexion").hidden = !session;
-  $("#compte-etat").textContent = session ? (estAdmin ? "Connecté · modification activée" : "Connecté · lecture seule") : "";
+  estConnecte = !!session;
+  afficherCompte();
+  if (changement) { afficherApropos(); afficherCalendrier(); afficherInstagram(); }
+}
+
+let estConnecte = false;
+function afficherCompte() {
+  $("#compte-etat").textContent = estConnecte ? t(estAdmin ? "compte.admin" : "compte.lecture") : "";
+  // Les visiteurs ne voient pas les observations : on ne les propose pas dans la recherche.
+  $("#recherche").dataset.i18nPlaceholder = estAdmin ? "outils.recherche-admin" : "outils.recherche";
+  $("#recherche").placeholder = t($("#recherche").dataset.i18nPlaceholder);
 }
 
 $("#btn-connexion").addEventListener("click", () => {
@@ -456,3 +461,274 @@ base.auth.onAuthStateChange((evenement, session) => {
 
 // Sécurité : si l'état de connexion tarde, on charge quand même la version publique.
 setTimeout(() => { if (!chargementFait) chargerResultats(); }, 2500);
+
+// ---------- Fenêtres : boutons « Annuler » ----------
+
+document.querySelectorAll("dialog [data-fermer]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+
+// Message clair si les tables ajoutées (présentation, calendrier) n'existent pas encore dans Supabase.
+const MESSAGE_SCRIPT = "Cette partie n'est pas encore activée : lancez le script supabase/ajout-presentation-calendrier.sql dans Supabase (SQL Editor).";
+function echecEnregistrement(error) {
+  const tableAbsente = error && (error.code === "42P01" || error.code === "PGRST205" || /does not exist|schema cache/i.test(error.message));
+  afficherMessage(tableAbsente ? MESSAGE_SCRIPT
+    : "L'enregistrement a échoué. Êtes-vous bien connecté ? " + (error ? `(${error.message})` : ""), "erreur");
+}
+
+// ---------- Présentation et publications Instagram ----------
+
+const PHOTO = ""; // ex. "photo.jpg" : photo affichée à côté de la présentation (sinon les initiales)
+let profil = {};
+
+async function chargerProfil() {
+  const { data, error } = await base.from("profil").select("cle,valeur");
+  profil = error ? {} : Object.fromEntries(data.map((l) => [l.cle, l.valeur]));
+  afficherApropos();
+  afficherInstagram();
+}
+
+function afficherApropos() {
+  if (PHOTO) $("#avatar").outerHTML = `<img class="avatar" id="avatar" src="${PHOTO}" alt="${echapper(t("apropos.photo-alt"))}">`;
+  const p = profil.presentation || {};
+  const texte = (langue === "en" && p.en) || p.fr || t("apropos.defaut");
+  $("#apropos-contenu").innerHTML = texte.split(/\n\s*\n/).map((par) => par.trim()).filter(Boolean)
+    .map((par) => `<p>${echapper(par).replace(/\n/g, "<br>")}</p>`).join("");
+}
+
+$("#btn-modifier-apropos").addEventListener("click", () => {
+  const f = $("#apropos-formulaire");
+  const p = profil.presentation || {};
+  f.elements.fr.value = p.fr || TEXTES.fr["apropos.defaut"];
+  f.elements.en.value = p.en || (p.fr ? "" : TEXTES.en["apropos.defaut"]);
+  $("#apropos-dialogue").showModal();
+});
+
+async function enregistrerProfil(cle, valeur) {
+  const { data, error } = await base.from("profil")
+    .upsert({ cle, valeur, modifie_le: new Date().toISOString() }).select();
+  if (error || !data || !data.length) { echecEnregistrement(error); return false; }
+  profil[cle] = data[0].valeur;
+  return true;
+}
+
+$("#apropos-formulaire").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const ok = await enregistrerProfil("presentation", { fr: f.elements.fr.value.trim(), en: f.elements.en.value.trim() });
+  if (!ok) return;
+  $("#apropos-dialogue").close();
+  afficherApropos();
+  afficherMessage("Présentation enregistrée.", "succes");
+});
+
+// Lien d'une publication Instagram -> adresse propre (sans les paramètres de suivi), ou null.
+function lienInstagram(texte) {
+  const m = texte.trim().match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/i);
+  return m ? `https://www.instagram.com/${m[1].toLowerCase()}/${m[2]}/` : null;
+}
+
+let instagramAffiche = null; // liste actuellement affichée (évite de recharger les publications pour rien)
+function afficherInstagram() {
+  const liens = Array.isArray(profil.instagram) ? profil.instagram : [];
+  $("#section-instagram").hidden = !liens.length && !estAdmin;
+  const cle = liens.join(" ") + "|" + estAdmin;
+  if (cle === instagramAffiche) return;
+  instagramAffiche = cle;
+  const grille = $("#instagram-grille");
+  if (!liens.length) {
+    grille.innerHTML = `<p class="vide-texte">${echapper(t("instagram.aucune"))}</p>`;
+    return;
+  }
+  // Intégration officielle d'Instagram : chaque lien devient la publication (photo, légende, lien vers le compte).
+  grille.innerHTML = liens.map((lien) => `<blockquote class="instagram-media" data-instgrm-permalink="${echapper(lien)}" data-instgrm-version="14">
+      <a href="${echapper(lien)}" target="_blank" rel="noopener">${echapper(t("instagram.voir"))}</a></blockquote>`).join("");
+  if (window.instgrm) window.instgrm.Embeds.process();
+  else if (!document.querySelector("script[src*='instagram.com/embed.js']")) {
+    document.body.append(Object.assign(document.createElement("script"), { src: "https://www.instagram.com/embed.js", async: true }));
+  }
+}
+
+$("#btn-gerer-instagram").addEventListener("click", () => {
+  $("#instagram-formulaire").elements.liens.value = (profil.instagram || []).join("\n");
+  $("#instagram-erreur").hidden = true;
+  $("#instagram-dialogue").showModal();
+});
+
+$("#instagram-formulaire").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const lignes = e.target.elements.liens.value.split(/\s+/).filter(Boolean);
+  const invalides = lignes.filter((l) => !lienInstagram(l));
+  if (invalides.length) {
+    $("#instagram-erreur").textContent = `Ce lien n'est pas une publication Instagram : ${invalides[0]}`;
+    $("#instagram-erreur").hidden = false;
+    return;
+  }
+  const liens = [...new Set(lignes.map(lienInstagram))];
+  if (!(await enregistrerProfil("instagram", liens))) return;
+  $("#instagram-dialogue").close();
+  afficherInstagram();
+  afficherMessage("Publications Instagram enregistrées.", "succes");
+});
+
+// ---------- Prochaines compétitions ----------
+
+let calendrier = [];
+let calendrierDisponible = true;
+let idCalendrierEnCours = null;
+
+async function chargerCalendrier() {
+  const { data, error } = await base.from("calendrier").select("*").order("date_debut");
+  calendrierDisponible = !error;
+  calendrier = error ? [] : data;
+  afficherCalendrier();
+}
+
+const aujourdhuiIso = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const dateLocale = (iso) => new Date(iso + "T12:00:00");
+
+function periodeTexte(debut, fin) {
+  const format = new Intl.DateTimeFormat(langue === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  if (!fin || fin === debut) return format.format(dateLocale(debut));
+  return format.formatRange ? format.formatRange(dateLocale(debut), dateLocale(fin))
+    : `${format.format(dateLocale(debut))} – ${format.format(dateLocale(fin))}`;
+}
+
+function delaiTexte(c, aujourdhui) {
+  const fin = c.date_fin || c.date_debut;
+  if (fin < aujourdhui) return t("calendrier.passee");
+  if (c.date_debut <= aujourdhui) return t(c.date_debut === fin ? "calendrier.aujourdhui" : "calendrier.en-cours");
+  const jours = Math.round((dateLocale(c.date_debut) - dateLocale(aujourdhui)) / 864e5);
+  return jours === 1 ? t("calendrier.demain") : t("calendrier.dans", { n: jours });
+}
+
+function afficherCalendrier() {
+  const section = $("#section-calendrier");
+  const aujourdhui = aujourdhuiIso();
+  // Les visiteurs ne voient que les compétitions à venir (ou en cours) ; l'administrateur voit aussi les passées.
+  const liste = calendrier.filter((c) => estAdmin || (c.date_fin || c.date_debut) >= aujourdhui);
+  section.hidden = !estAdmin && !liste.length;
+  document.querySelector(".haut-de-page").classList.toggle("sans-calendrier", section.hidden);
+  if (!calendrierDisponible) {
+    $("#calendrier-liste").innerHTML = `<li class="vide-texte">${echapper(MESSAGE_SCRIPT)}</li>`;
+    return;
+  }
+  if (!liste.length) {
+    $("#calendrier-liste").innerHTML = `<li class="vide-texte">${echapper(t("calendrier.vide"))}</li>`;
+    return;
+  }
+  const jourMois = new Intl.DateTimeFormat(langue === "fr" ? "fr-FR" : "en-GB", { month: "short" });
+  $("#calendrier-liste").innerHTML = liste.map((c) => {
+    const d = dateLocale(c.date_debut);
+    const passee = (c.date_fin || c.date_debut) < aujourdhui;
+    const details = [c.lieu, c.epreuves].filter(Boolean).map(echapper).join(" · ");
+    return `<li class="${passee ? "passee" : ""}">
+      <span class="calendrier-date" aria-hidden="true"><strong>${d.getDate()}</strong>${echapper(jourMois.format(d).replace(".", ""))}</span>
+      <span class="calendrier-texte">
+        <strong>${echapper(nomCompetition(c.competition))}</strong>
+        <span>${echapper(periodeTexte(c.date_debut, c.date_fin))} <span class="calendrier-delai">${echapper(delaiTexte(c, aujourdhui))}</span></span>
+        ${details ? `<span>${details}</span>` : ""}
+        ${c.note ? `<span class="calendrier-note">${echapper(c.note)}</span>` : ""}
+      </span>
+      <span class="actions admin-seulement">
+        <button data-modifier-calendrier="${c.id}" aria-label="Modifier" title="Modifier">✎</button>
+        <button data-supprimer-calendrier="${c.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
+      </span>
+    </li>`;
+  }).join("");
+}
+
+function ouvrirCalendrier(c) {
+  const f = $("#calendrier-formulaire");
+  f.reset();
+  idCalendrierEnCours = c ? c.id : null;
+  $("#calendrier-formulaire-titre").textContent = c ? "Modifier la compétition" : "Ajouter une compétition";
+  if (c) for (const champ of ["competition", "lieu", "date_debut", "date_fin", "epreuves", "note"]) f.elements[champ].value = c[champ] ?? "";
+  $("#calendrier-dialogue").showModal();
+}
+
+$("#btn-ajouter-calendrier").addEventListener("click", () => ouvrirCalendrier(null));
+
+$("#calendrier-liste").addEventListener("click", async (e) => {
+  const bouton = e.target.closest("button");
+  if (!bouton) return;
+  if (bouton.dataset.modifierCalendrier) {
+    ouvrirCalendrier(calendrier.find((c) => c.id === Number(bouton.dataset.modifierCalendrier)));
+  } else if (bouton.dataset.supprimerCalendrier) {
+    const id = Number(bouton.dataset.supprimerCalendrier);
+    const c = calendrier.find((x) => x.id === id);
+    if (!confirm(`Supprimer cette compétition du calendrier ?\n\n${c.competition} · ${formatDate(c.date_debut)}`)) return;
+    const { data, error } = await base.from("calendrier").delete().eq("id", id).select();
+    if (error || !data || !data.length) { echecEnregistrement(error); return; }
+    calendrier = calendrier.filter((x) => x.id !== id);
+    afficherCalendrier();
+    afficherMessage("Compétition supprimée du calendrier.", "succes");
+  }
+});
+
+$("#calendrier-formulaire").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const el = e.target.elements;
+  const donnees = {
+    competition: el.competition.value.trim(), lieu: el.lieu.value.trim(), epreuves: el.epreuves.value.trim(),
+    note: el.note.value.trim(), date_debut: el.date_debut.value, date_fin: el.date_fin.value || null,
+    modifie_le: new Date().toISOString(),
+  };
+  if (donnees.date_fin && donnees.date_fin < donnees.date_debut) [donnees.date_debut, donnees.date_fin] = [donnees.date_fin, donnees.date_debut];
+  const requete = idCalendrierEnCours == null
+    ? base.from("calendrier").insert(donnees).select()
+    : base.from("calendrier").update(donnees).eq("id", idCalendrierEnCours).select();
+  const { data, error } = await requete;
+  if (error || !data || !data.length) { echecEnregistrement(error); return; }
+  const ajout = idCalendrierEnCours == null;
+  if (ajout) calendrier.push(data[0]);
+  else calendrier[calendrier.findIndex((c) => c.id === idCalendrierEnCours)] = data[0];
+  calendrier.sort((a, b) => a.date_debut.localeCompare(b.date_debut));
+  $("#calendrier-dialogue").close();
+  afficherCalendrier();
+  afficherMessage(ajout ? "Compétition ajoutée au calendrier." : "Compétition modifiée.", "succes");
+});
+
+// ---------- Partager le site ----------
+
+const ADRESSE_SITE = "https://maxdup37.github.io/resultats-sportifs/";
+
+$("#btn-partager").addEventListener("click", () => {
+  $("#btn-partage-envoyer").hidden = !navigator.share;
+  $("#btn-partage-copier").textContent = t("partage.copier");
+  $("#partage-dialogue").showModal();
+});
+$("#btn-partage-fermer").addEventListener("click", () => $("#partage-dialogue").close());
+$("#btn-partage-envoyer").addEventListener("click", () => {
+  navigator.share({ title: t("page.titre"), text: t("partage.message"), url: ADRESSE_SITE }).catch(() => { /* annulé */ });
+});
+$("#btn-partage-copier").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(ADRESSE_SITE);
+  } catch (e) {
+    // Ancien navigateur : on sélectionne le lien pour une copie manuelle.
+    getSelection().selectAllChildren($("#partage-lien"));
+    return;
+  }
+  $("#btn-partage-copier").textContent = t("partage.copie");
+});
+
+// ---------- Langue ----------
+
+function afficherBoutonLangue() {
+  $("#btn-langue").lang = langue === "fr" ? "en" : "fr";
+}
+$("#btn-langue").addEventListener("click", () => changerLangue(langue === "fr" ? "en" : "fr"));
+document.addEventListener("langue", () => {
+  afficherBoutonLangue();
+  appliquerTheme(document.documentElement.dataset.theme, false);
+  afficherCompte();
+  if (chargementFait && resultats.length) rafraichir();
+  afficherApropos();
+  afficherCalendrier();
+});
+afficherBoutonLangue();
+afficherApropos();
+chargerProfil();
+chargerCalendrier();

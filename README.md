@@ -23,6 +23,12 @@ Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir
 - **Tri** en cliquant sur les en-têtes de colonnes.
 - **Ajouter, modifier, supprimer** un résultat (réservé à l'administrateur connecté). Le score total se calcule à partir des 6 séries.
 - **Résumé** : médailles nationales (CdF) et internationales (WSPS), record par épreuve en compétition.
+- **Palmarès** : podiums au Championnat de France et en compétition internationale WSPS.
+- **Présentation** (« À propos ») et **publications Instagram** choisies, modifiables une fois connecté.
+- **Prochaines compétitions** : calendrier modifiable une fois connecté, avec le nombre de jours restants.
+- **Partager** : envoi du lien, copie, et QR code (`qr-code.svg`, `qr-code.png` à imprimer).
+- **Français / English** : bouton de langue ; la langue du téléphone est choisie par défaut (`?lang=en` force l'anglais).
+- **Mode clair / sombre**.
 - **Export** en CSV (ouvrable dans Excel).
 
 ## Données et connexion
@@ -46,8 +52,10 @@ Site en ligne : https://maxdup37.github.io/resultats-sportifs/ (publié par GitH
 
 - `index.html`, `style.css`, `app.js` : le site.
 - `graphique.js` : le graphique d'évolution (SVG, sans bibliothèque externe).
+- `i18n.js` : textes en français et en anglais.
 - `config.js` : adresse et clé publique de la base Supabase.
-- `supabase/schema.sql` : structure de la base et règles d'accès.
+- `supabase/schema.sql` : structure complète de la base et règles d'accès.
+- `supabase/ajout-presentation-calendrier.sql` : ajout des tables de la présentation et du calendrier (à lancer une fois si la base a été créée avant).
 
 ## Auteur
 

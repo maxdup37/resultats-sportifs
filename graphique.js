@@ -2,9 +2,9 @@
 // SVG dessiné à la main, sans bibliothèque externe.
 
 const SERIES_GRAPHIQUE = [
-  { epreuve: "R4", nom: "R4 · 10 m debout", couleur: "var(--serie-1)" },
-  { epreuve: "R5", nom: "R5 · 10 m couché", couleur: "var(--serie-2)" },
-  { epreuve: "R9", nom: "R9 · 50 m couché", couleur: "var(--serie-3)" },
+  { epreuve: "R4", couleur: "var(--serie-1)" },
+  { epreuve: "R5", couleur: "var(--serie-2)" },
+  { epreuve: "R9", couleur: "var(--serie-3)" },
 ];
 
 const etatGraphique = {
@@ -30,7 +30,7 @@ function saisonDe(iso) {
   return `${debut}-${String(debut + 1).slice(2)}`;
 }
 
-const scoreTexte = (n) => n.toFixed(1).replace(".", ",");
+const scoreTexte = (n) => nombreTexte(n);
 const dateTexte = (iso) => iso.split("-").reverse().join("/");
 
 // Prépare les points : { x (nombre), etiquetteX, valeur, detail, n }
@@ -57,9 +57,9 @@ function preparerSeries(resultats) {
         parSaison.get(sa).push(r.score);
       }
       points = [...parSaison].map(([sa, scores]) => ({
-        x: Number(sa.slice(0, 4)), cle: sa, etiquetteX: `Saison ${sa}`,
+        x: Number(sa.slice(0, 4)), cle: sa, etiquetteX: t("graphique.saison", { s: sa }),
         valeur: scores.reduce((a, b) => a + b, 0) / scores.length,
-        detail: `moyenne de ${scores.length} match${scores.length > 1 ? "s" : ""} · meilleur ${scoreTexte(Math.max(...scores))}`,
+        detail: tn("graphique.moyenne", scores.length, { m: scoreTexte(Math.max(...scores)) }),
       }));
     }
     return { ...s, points };
@@ -93,14 +93,14 @@ function dessinerGraphique(resultats) {
   const hp = hauteur - marge.haut - marge.bas;
 
   const svg = el("svg", { width: largeur, height: hauteur, viewBox: `0 0 ${largeur} ${hauteur}`, role: "img",
-    "aria-label": "Évolution des scores par épreuve. Les valeurs sont aussi dans le tableau des résultats." });
+    "aria-label": t("graphique.aria") });
   conteneur.prepend(svg);
 
   const tousPoints = series.flatMap((s) => s.points);
   if (!tousPoints.length) {
-    const t = el("text", { x: largeur / 2, y: hauteur / 2, "text-anchor": "middle", class: "g-vide" });
-    t.textContent = "Aucune donnée à afficher pour cette sélection.";
-    svg.append(t);
+    const vide = el("text", { x: largeur / 2, y: hauteur / 2, "text-anchor": "middle", class: "g-vide" });
+    vide.textContent = t("graphique.vide");
+    svg.append(vide);
     return;
   }
 
@@ -115,10 +115,10 @@ function dessinerGraphique(resultats) {
 
   // Grille et axe Y
   const grille = el("g", { class: "g-grille" });
-  for (const t of ticksY) {
-    grille.append(el("line", { x1: marge.gauche, x2: marge.gauche + lp, y1: Y(t), y2: Y(t) }));
-    const lab = el("text", { x: marge.gauche - 8, y: Y(t), dy: "0.32em", "text-anchor": "end" });
-    lab.textContent = String(t).replace(".", ",");
+  for (const v of ticksY) {
+    grille.append(el("line", { x1: marge.gauche, x2: marge.gauche + lp, y1: Y(v), y2: Y(v) }));
+    const lab = el("text", { x: marge.gauche - 8, y: Y(v), dy: "0.32em", "text-anchor": "end" });
+    lab.textContent = Number.isInteger(v) ? String(v) : nombreTexte(v);
     grille.append(lab);
   }
   svg.append(grille);
@@ -163,9 +163,9 @@ function dessinerGraphique(resultats) {
     if (Math.abs(f.y - Y(f.p.valeur)) > 1) {
       svg.append(el("line", { x1: xFin + 6, y1: Y(f.p.valeur), x2: xFin + 10, y2: f.y, class: "g-guide" }));
     }
-    const t = el("text", { x: xFin + 12, y: f.y, dy: "0.32em", class: "g-etiquette" });
-    t.textContent = f.s.epreuve;
-    svg.append(t);
+    const etiquette = el("text", { x: xFin + 12, y: f.y, dy: "0.32em", class: "g-etiquette" });
+    etiquette.textContent = f.s.epreuve;
+    svg.append(etiquette);
   }
 
   // Survol : réticule vertical qui se cale sur la position X la plus proche
@@ -174,7 +174,7 @@ function dessinerGraphique(resultats) {
   const marques = el("g", { visibility: "hidden" });
   svg.append(reticule, marques);
   const zone = el("rect", { x: marge.gauche, y: marge.haut, width: lp, height: hp, fill: "transparent", tabindex: 0,
-    "aria-label": "Zone du graphique : survolez ou utilisez les flèches pour lire les valeurs" });
+    "aria-label": t("graphique.zone-aria") });
   svg.append(zone);
 
   let indexCourant = cles.length - 1;
@@ -229,7 +229,7 @@ function dessinerGraphique(resultats) {
     if (etatGraphique.vue === "saison") {
       const aide = document.createElement("div");
       aide.className = "ib-aide";
-      aide.textContent = "Séries de chaque match : vue « Chaque match »";
+      aide.textContent = t("graphique.aide");
       infobulle.append(aide);
     }
     infobulle.hidden = false;
@@ -266,7 +266,7 @@ function dessinerGraphique(resultats) {
 // Listes « De … à … » : saisons présentes dans les données (selon la date des résultats).
 function remplirSaisons() {
   const saisons = [...new Set(etatGraphique.donnees.filter((r) => r.date).map((r) => saisonDe(r.date)))].sort();
-  for (const [id, cle, libelleVide] of [["graphique-saison-debut", "saisonDebut", "la première"], ["graphique-saison-fin", "saisonFin", "la dernière"]]) {
+  for (const [id, cle, libelleVide] of [["graphique-saison-debut", "saisonDebut", t("graphique.premiere")], ["graphique-saison-fin", "saisonFin", t("graphique.derniere")]]) {
     const liste = document.getElementById(id);
     if (etatGraphique[cle] && !saisons.includes(etatGraphique[cle])) etatGraphique[cle] = "";
     liste.replaceChildren(new Option(libelleVide, ""), ...saisons.map((sa) => new Option(sa, sa)));
