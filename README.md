@@ -22,7 +22,7 @@ Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir
 - **Filtres** par épreuve (R4, R5, R9) et par type (compétitions ou autres résultats).
 - **Tri** en cliquant sur les en-têtes de colonnes.
 - **Ajouter, modifier, supprimer** un résultat (réservé à l'administrateur connecté). Le score total se calcule à partir des 6 séries.
-- **Résumé** : médailles nationales (CdF) et internationales (WSPS), record par épreuve en compétition.
+- **Bannière** : photo, chiffres clés (médailles, records R4/R5/R9) et prochaine compétition ; menu des sections toujours visible.
 - **Palmarès** : podiums au Championnat de France et en compétition internationale WSPS.
 - **Présentation** (« À propos ») et **publications Instagram** choisies, modifiables une fois connecté.
 - **Prochaines compétitions** : calendrier modifiable une fois connecté, avec le nombre de jours restants.

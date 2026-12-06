@@ -195,25 +195,26 @@ function afficherResume() {
   const [or, argent, bronze] = compte(() => true);
   const [natO, natA, natB] = compte((r) => !estInternational(r));
   const [intO, intA, intB] = compte(estInternational);
-  const cartes = [
-    { libelle: t("resume.resultats"), valeur: resultats.length, detail: t("resume.en-competition", { n: competitions.length }) },
-    { libelle: t("resume.medailles"), valeur: or + argent + bronze, detail: t("resume.detail-medailles", { o: or, a: argent, b: bronze }) },
-    { libelle: t("resume.nationales"), valeur: natO + natA + natB, detail: t("resume.detail-medailles", { o: natO, a: natA, b: natB }) },
-    { libelle: t("resume.internationales"), valeur: intO + intA + intB, detail: t("resume.detail-medailles", { o: intO, a: intA, b: intB }) },
+  const pastilles = (o, a, b) => `<span class="pastilles"><span class="pastille p-or" title="${echapper(t("medaille.1"))}">${o}</span><span class="pastille p-argent" title="${echapper(t("medaille.2"))}">${a}</span><span class="pastille p-bronze" title="${echapper(t("medaille.3"))}">${b}</span></span>`;
+  const tuiles = [
+    { classe: "stat-medailles", libelle: t("resume.medailles"), valeur: or + argent + bronze, detailHtml: pastilles(or, argent, bronze) },
   ];
   for (const ep of EPREUVES) {
     const meilleur = competitions.filter((r) => r.titre === "Individuel" && r.score != null && r.epreuve === ep)
       .sort((a, b) => b.score - a.score)[0];
-    if (meilleur) cartes.push({
+    if (meilleur) tuiles.push({
       libelle: t("resume.record", { ep }), valeur: formatScore(meilleur.score),
-      detail: `${meilleur.competition} · ${meilleur.lieu}${meilleur.date ? " · " + formatDate(meilleur.date) : ""}`,
+      detailHtml: echapper([nomCompetition(meilleur.competition), meilleur.date ? meilleur.date.slice(0, 4) : ""].filter(Boolean).join(" · ")),
     });
   }
-  $("#resume").innerHTML = cartes.map((c) => `<div class="carte">
-      <div class="libelle">${echapper(c.libelle)}</div>
-      <div class="valeur">${echapper(c.valeur)}</div>
-      <div class="detail">${echapper(c.detail)}</div>
+  tuiles.push({ libelle: t("resume.resultats"), valeur: resultats.length, detailHtml: echapper(t("resume.en-competition", { n: competitions.length })) });
+  $("#resume").innerHTML = tuiles.map((c) => `<div class="stat ${c.classe || ""}">
+      <div class="stat-valeur">${echapper(c.valeur)}</div>
+      <div class="stat-libelle">${echapper(c.libelle)}</div>
+      <div class="stat-detail">${c.detailHtml}</div>
     </div>`).join("");
+  $("#compte-int").textContent = intO + intA + intB;
+  $("#compte-nat").textContent = natO + natA + natB;
 
   const competitionsConnues = [...new Set(resultats.map((r) => r.competition).filter(Boolean))].sort();
   $("#liste-competitions").innerHTML = competitionsConnues.map((c) => `<option value="${echapper(c)}">`).join("");
@@ -532,6 +533,7 @@ let instagramAffiche = null; // liste actuellement affichée (évite de recharge
 function afficherInstagram() {
   const liens = Array.isArray(profil.instagram) ? profil.instagram : [];
   $("#section-instagram").hidden = !liens.length && !estAdmin;
+  document.querySelector('.nav-sections a[href="#section-instagram"]').hidden = $("#section-instagram").hidden;
   const cle = liens.join(" ") + "|" + estAdmin;
   if (cle === instagramAffiche) return;
   instagramAffiche = cle;
@@ -609,10 +611,20 @@ function delaiTexte(c, aujourdhui) {
 function afficherCalendrier() {
   const section = $("#section-calendrier");
   const aujourdhui = aujourdhuiIso();
+  const prochaine = calendrier.find((c) => (c.date_fin || c.date_debut) >= aujourdhui);
+  const lienProchaine = $("#hero-prochaine");
+  lienProchaine.hidden = !prochaine;
+  if (prochaine) {
+    lienProchaine.innerHTML = `<span class="hp-libelle">${echapper(t("hero.prochaine"))}</span>
+      <strong>${echapper(nomCompetition(prochaine.competition))}</strong>
+      <span>${echapper([prochaine.lieu, periodeTexte(prochaine.date_debut, prochaine.date_fin)].filter(Boolean).join(" · "))}</span>
+      <span class="hp-delai">${echapper(delaiTexte(prochaine, aujourdhui))}</span>`;
+  }
   // Les visiteurs ne voient que les compétitions à venir (ou en cours) ; l'administrateur voit aussi les passées.
   const liste = calendrier.filter((c) => estAdmin || (c.date_fin || c.date_debut) >= aujourdhui);
   section.hidden = !estAdmin && !liste.length;
-  document.querySelector(".haut-de-page").classList.toggle("sans-calendrier", section.hidden);
+  document.querySelector('.nav-sections a[href="#section-calendrier"]').hidden = section.hidden;
+  document.querySelector(".duo").classList.toggle("sans-calendrier", section.hidden);
   if (!calendrierDisponible) {
     $("#calendrier-liste").innerHTML = `<li class="vide-texte">${echapper(MESSAGE_SCRIPT)}</li>`;
     return;
