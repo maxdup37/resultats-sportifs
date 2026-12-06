@@ -167,9 +167,9 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
   }
   tbody tr:hover { background: var(--surface); }
   td { grid-column: 1; display: block; border: 0; padding: .12rem 0; white-space: normal; text-align: left; font-size: .92rem; }
-  td[data-l] { padding-left: 8.7em; }
+  td[data-l] { padding-left: 8.2rem; }
   td.num { text-align: left; }
-  td[data-l]::before { content: attr(data-l); float: left; width: 8.2em; margin-left: -8.7em; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
+  td[data-l]::before { content: attr(data-l); float: left; width: 7.8rem; margin-left: -8.2rem; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
   td:empty { display: none; }
   td.c-competition { order: -1; font-weight: 700; font-size: 1rem; padding-bottom: .3rem; }
   td.observation { min-width: 0; max-width: none; }
