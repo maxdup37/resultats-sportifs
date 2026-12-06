@@ -36,7 +36,7 @@ Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir
 Les résultats sont stockés dans une base **Supabase** :
 
 - **tout le monde** peut consulter le site ;
-- seul **l'administrateur** peut ajouter, modifier ou supprimer, après s'être connecté (bouton « Se connecter ») ;
+- seul **l'administrateur** peut ajouter, modifier ou supprimer, après s'être connecté (icône de profil en haut à droite) ;
 - chaque modification est visible immédiatement sur tous les appareils.
 
 La protection est assurée par les règles d'accès de la base (`supabase/schema.sql`), pas par la page :

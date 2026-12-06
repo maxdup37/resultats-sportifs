@@ -417,6 +417,7 @@ async function mettreAJourCompte(session) {
 let estConnecte = false;
 function afficherCompte() {
   $("#compte-etat").textContent = estConnecte ? t(estAdmin ? "compte.admin" : "compte.lecture") : "";
+  $("#btn-deconnexion").title = `${$("#compte-etat").textContent} — ${t("compte.deconnexion")}`;
   // Les visiteurs ne voient pas les observations : on ne les propose pas dans la recherche.
   $("#recherche").dataset.i18nPlaceholder = estAdmin ? "outils.recherche-admin" : "outils.recherche";
   $("#recherche").placeholder = t($("#recherche").dataset.i18nPlaceholder);
