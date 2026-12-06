@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Résultats para-tir — Maxence Dupont</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
+    (function () {
+      var choix = null;
+      try { choix = localStorage.getItem("theme"); } catch (e) {}
+      var sombre = choix ? choix === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = sombre ? "dark" : "light";
+    })();
+  </script>
 </head>
 <body>
   <header class="entete">
@@ -18,6 +27,10 @@
       <div><dt>R9</dt><dd>50 m carabine, couché</dd></div>
     </dl>
     <div class="compte">
+      <button id="btn-theme" class="bouton-theme" type="button" aria-label="Changer de mode">
+        <svg id="icone-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"></svg>
+        <span id="texte-theme"></span>
+      </button>
       <span id="compte-etat" class="compte-etat"></span>
       <button id="btn-connexion">Se connecter</button>
       <button id="btn-deconnexion" hidden>Se déconnecter</button>

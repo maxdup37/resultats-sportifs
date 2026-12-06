@@ -301,6 +301,35 @@ $("#btn-exporter-csv").addEventListener("click", () => {
   telecharger("resultats-paratir.csv", "﻿" + [entetes.join(";"), ...lignes].join("\r\n"), "text/csv");
 });
 
+// ---------- Mode clair / sombre ----------
+
+const ICONES_THEME = {
+  // Lune : proposée en mode clair pour passer en sombre ; soleil : l'inverse.
+  dark: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  light: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+};
+
+function appliquerTheme(theme, enregistrer) {
+  document.documentElement.dataset.theme = theme;
+  $("#icone-theme").innerHTML = ICONES_THEME[theme];
+  $("#texte-theme").textContent = theme === "dark" ? "Mode clair" : "Mode sombre";
+  $("#btn-theme").setAttribute("aria-label", theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre");
+  if (enregistrer) { try { localStorage.setItem("theme", theme); } catch (e) { /* navigation privée */ } }
+}
+
+$("#btn-theme").addEventListener("click", () => {
+  appliquerTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
+// Sans choix enregistré, on suit le réglage de l'appareil, y compris s'il change.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+  let choix = null;
+  try { choix = localStorage.getItem("theme"); } catch (err) { /* ignoré */ }
+  if (!choix) appliquerTheme(e.matches ? "dark" : "light", false);
+});
+
+appliquerTheme(document.documentElement.dataset.theme || "light", false);
+
 // ---------- Connexion ----------
 
 const dialogueConnexion = $("#connexion-dialogue");
