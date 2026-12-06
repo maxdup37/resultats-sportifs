@@ -12,6 +12,7 @@ const etatGraphique = {
   saisonFin: "",              // "" = dernière saison disponible
   vue: "saison",              // "saison" (moyenne) ou "match" (chaque match)
   inclureAutres: false,       // inclure évaluations, stages…
+  tendance: true,             // droite de tendance par épreuve
   visibles: new Set(["R4", "R5", "R9"]),
   donnees: [],
 };
@@ -97,6 +98,7 @@ function dessinerGraphique(resultats) {
   conteneur.prepend(svg);
 
   const tousPoints = series.flatMap((s) => s.points);
+  afficherResumeTendance(series);
   if (!tousPoints.length) {
     const vide = el("text", { x: largeur / 2, y: hauteur / 2, "text-anchor": "middle", class: "g-vide" });
     vide.textContent = t("graphique.vide");
@@ -158,6 +160,19 @@ function dessinerGraphique(resultats) {
     }
   }
   svg.append(couche);
+
+  // Tendance : droite des moindres carrés sur les points affichés de chaque épreuve.
+  if (etatGraphique.tendance) {
+    const tendances = el("g", { class: "g-tendances" });
+    for (const s of series) {
+      const reg = regression(s.points);
+      if (!reg) continue;
+      const x1 = s.points[0].x, x2 = s.points[s.points.length - 1].x;
+      tendances.append(el("line", { x1: X(x1), y1: Y(reg.a + reg.b * x1), x2: X(x2), y2: Y(reg.a + reg.b * x2),
+        class: "g-tendance", stroke: s.couleur }));
+    }
+    couche.before(tendances);
+  }
 
   // Étiquettes directes en bout de ligne (écartées si elles se chevauchent)
   const fins = series.map((s) => ({ s, p: s.points[s.points.length - 1] }))
@@ -304,6 +319,10 @@ function initialiserGraphique() {
     etatGraphique.vue = e.target.value;
     dessinerGraphique();
   }));
+  document.getElementById("graphique-tendance").addEventListener("change", (e) => {
+    etatGraphique.tendance = e.target.checked;
+    dessinerGraphique();
+  });
   document.getElementById("graphique-autres").addEventListener("change", (e) => {
     etatGraphique.inclureAutres = e.target.checked;
     dessinerGraphique();
@@ -321,3 +340,29 @@ function initialiserGraphique() {
 }
 
 initialiserGraphique();
+
+// Droite des moindres carrés : valeur = a + b × x. Il faut au moins 2 positions différentes.
+function regression(points) {
+  if (points.length < 2) return null;
+  const n = points.length;
+  const mx = points.reduce((s, p) => s + p.x, 0) / n;
+  const my = points.reduce((s, p) => s + p.valeur, 0) / n;
+  const sxx = points.reduce((s, p) => s + (p.x - mx) ** 2, 0);
+  if (!sxx) return null;
+  const b = points.reduce((s, p) => s + (p.x - mx) * (p.valeur - my), 0) / sxx;
+  return { a: my - b * mx, b };
+}
+
+// Sous le graphique : progression moyenne par saison selon la tendance (ex. « R9 +2,1 pts / saison »).
+function afficherResumeTendance(series) {
+  const zone = document.getElementById("graphique-tendance-resume");
+  const morceaux = etatGraphique.tendance ? series.map((s) => {
+    const reg = regression(s.points);
+    if (!reg) return "";
+    const parSaison = etatGraphique.vue === "match" ? reg.b * 365.25 * 864e5 : reg.b;
+    const signe = parSaison > 0.05 ? "+" : parSaison < -0.05 ? "−" : "±";
+    return `<span><span class="cle-ligne cle-tendance" style="border-color:${s.couleur}"></span><strong>${s.epreuve}</strong> ${signe}${nombreTexte(Math.abs(parSaison))} ${t("graphique.par-saison")}</span>`;
+  }).filter(Boolean) : [];
+  zone.hidden = !morceaux.length;
+  zone.innerHTML = morceaux.length ? `<span class="tendance-titre">${t("graphique.tendance-titre")}</span> ${morceaux.join("")}` : "";
+}

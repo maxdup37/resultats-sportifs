@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-07-7">
+  <link rel="stylesheet" href="style.css?v=2026-12-07-8">
   <script>
     // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
     (function () {
@@ -156,6 +156,7 @@
             <button type="button" id="graphique-saisons-tout" class="lien" data-i18n="graphique.saisons-tout">Toutes</button>
           </div>
           <label class="case"><input type="checkbox" id="graphique-autres"> <span data-i18n="graphique.autres">Inclure évaluations et stages</span></label>
+          <label class="case"><input type="checkbox" id="graphique-tendance" checked> <span data-i18n="graphique.tendance">Courbe de tendance</span></label>
         </div>
       </div>
       <div class="legende" data-i18n-aria="graphique.legende-aria" aria-label="Épreuves affichées">
@@ -166,6 +167,7 @@
       <div id="graphique" class="graphique">
         <div id="graphique-infobulle" class="infobulle" hidden></div>
       </div>
+      <p class="tendance-resume" id="graphique-tendance-resume" hidden></p>
     </section>
 
     <section class="bloc resultats page" id="resultats" data-page="resultats" aria-labelledby="titre-resultats">
@@ -366,9 +368,9 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="i18n.js?v=2026-12-07-7"></script>
-  <script src="config.js?v=2026-12-07-7"></script>
-  <script src="graphique.js?v=2026-12-07-7"></script>
-  <script src="app.js?v=2026-12-07-7"></script>
+  <script src="i18n.js?v=2026-12-07-8"></script>
+  <script src="config.js?v=2026-12-07-8"></script>
+  <script src="graphique.js?v=2026-12-07-8"></script>
+  <script src="app.js?v=2026-12-07-8"></script>
 </body>
 </html>
