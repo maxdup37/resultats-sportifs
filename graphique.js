@@ -8,6 +8,8 @@ const SERIES_GRAPHIQUE = [
 ];
 
 const etatGraphique = {
+  saisonDebut: "",            // "" = première saison disponible
+  saisonFin: "",              // "" = dernière saison disponible
   vue: "saison",              // "saison" (moyenne) ou "match" (chaque match)
   inclureAutres: false,       // inclure évaluations, stages…
   visibles: new Set(["R4", "R5", "R9"]),
@@ -33,8 +35,11 @@ const dateTexte = (iso) => iso.split("-").reverse().join("/");
 
 // Prépare les points : { x (nombre), etiquetteX, valeur, detail, n }
 function preparerSeries(resultats) {
+  const { saisonDebut, saisonFin } = etatGraphique;
   const base = resultats.filter((r) => r.titre === "Individuel" && r.score != null && r.date
-    && (etatGraphique.inclureAutres || r.section === "Compétition"));
+    && (etatGraphique.inclureAutres || r.section === "Compétition")
+    && (!saisonDebut || saisonDe(r.date) >= saisonDebut)
+    && (!saisonFin || saisonDe(r.date) <= saisonFin));
   return SERIES_GRAPHIQUE.map((s) => {
     const liste = base.filter((r) => r.epreuve === s.epreuve).sort((a, b) => a.date.localeCompare(b.date));
     let points;
@@ -72,7 +77,7 @@ function graduations(min, max, nb) {
 }
 
 function dessinerGraphique(resultats) {
-  if (resultats) etatGraphique.donnees = resultats;
+  if (resultats) { etatGraphique.donnees = resultats; remplirSaisons(); }
   const conteneur = document.getElementById("graphique");
   const infobulle = document.getElementById("graphique-infobulle");
   const toutes = preparerSeries(etatGraphique.donnees);
@@ -229,8 +234,38 @@ function dessinerGraphique(resultats) {
   });
 }
 
-// Commandes : vue, résultats inclus, épreuves affichées
+// Listes « De … à … » : saisons présentes dans les données (selon la date des résultats).
+function remplirSaisons() {
+  const saisons = [...new Set(etatGraphique.donnees.filter((r) => r.date).map((r) => saisonDe(r.date)))].sort();
+  for (const [id, cle, libelleVide] of [["graphique-saison-debut", "saisonDebut", "la première"], ["graphique-saison-fin", "saisonFin", "la dernière"]]) {
+    const liste = document.getElementById(id);
+    if (etatGraphique[cle] && !saisons.includes(etatGraphique[cle])) etatGraphique[cle] = "";
+    liste.replaceChildren(new Option(libelleVide, ""), ...saisons.map((sa) => new Option(sa, sa)));
+    liste.value = etatGraphique[cle];
+  }
+}
+
+// Commandes : vue, saisons, résultats inclus, épreuves affichées
 function initialiserGraphique() {
+  for (const [id, cle] of [["graphique-saison-debut", "saisonDebut"], ["graphique-saison-fin", "saisonFin"]]) {
+    document.getElementById(id).addEventListener("change", (e) => {
+      etatGraphique[cle] = e.target.value;
+      // Si les bornes sont inversées, on les remet dans l'ordre.
+      const { saisonDebut: d, saisonFin: f } = etatGraphique;
+      if (d && f && d > f) {
+        etatGraphique.saisonDebut = f; etatGraphique.saisonFin = d;
+        document.getElementById("graphique-saison-debut").value = f;
+        document.getElementById("graphique-saison-fin").value = d;
+      }
+      dessinerGraphique();
+    });
+  }
+  document.getElementById("graphique-saisons-tout").addEventListener("click", () => {
+    etatGraphique.saisonDebut = ""; etatGraphique.saisonFin = "";
+    document.getElementById("graphique-saison-debut").value = "";
+    document.getElementById("graphique-saison-fin").value = "";
+    dessinerGraphique();
+  });
   document.querySelectorAll("[name=vue-graphique]").forEach((radio) => radio.addEventListener("change", (e) => {
     etatGraphique.vue = e.target.value;
     dessinerGraphique();

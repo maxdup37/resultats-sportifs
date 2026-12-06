@@ -40,6 +40,11 @@
             <label><input type="radio" name="vue-graphique" value="saison" checked><span>Moyenne par saison</span></label>
             <label><input type="radio" name="vue-graphique" value="match"><span>Chaque match</span></label>
           </div>
+          <div class="saisons" role="group" aria-label="Saisons affichées">
+            <label>Saisons de <select id="graphique-saison-debut"></select></label>
+            <label>à <select id="graphique-saison-fin"></select></label>
+            <button type="button" id="graphique-saisons-tout" class="lien">Toutes</button>
+          </div>
           <label class="case"><input type="checkbox" id="graphique-autres"> Inclure évaluations et stages</label>
         </div>
       </div>

@@ -135,6 +135,11 @@ legend { font-size: .85rem; font-weight: 600; padding: 0 .3rem; }
 .ib-ligne strong { font-variant-numeric: tabular-nums; }
 .ib-nom { color: var(--texte-doux); }
 
+.saisons { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; font-size: .85rem; }
+.saisons label { display: inline-flex; align-items: center; gap: .35rem; }
+.saisons select { padding: .35rem .5rem; font-size: .85rem; }
+button.lien { border: 0; background: none; color: var(--accent); padding: .35rem .3rem; font-size: .85rem; text-decoration: underline; }
+
 /* ---------- Connexion et messages ---------- */
 body:not(.admin) .admin-seulement { display: none !important; }
 .compte { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
