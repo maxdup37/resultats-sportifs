@@ -266,6 +266,7 @@ function ouvrirFormulaire(resultat) {
   idEnCours = resultat ? resultat.id : null;
   $("#formulaire-titre").textContent = resultat ? "Modifier le résultat" : "Ajouter un résultat";
   remplirCompetitions(resultat && resultat.competition);
+  remplirSaisonsFormulaire(resultat && resultat.saison);
   if (resultat) {
     const el = formulaire.elements;
     for (const champ of ["section", "categorie", "saison", "epreuve", "competition", "date", "lieu", "titre",
@@ -287,7 +288,7 @@ function lireFormulaire() {
     score = Math.round(seriesRemplies.reduce((a, b) => a + b, 0) * 10) / 10;
   }
   return {
-    section: el.section.value, categorie: el.categorie.value, saison: el.date.value ? saisonDe(el.date.value) : el.saison.value.trim(),
+    section: el.section.value, categorie: el.categorie.value, saison: el.date.value ? saisonDe(el.date.value) : el.saison.value,
     epreuve: el.epreuve.value, competition: el.competition.value.trim(), date: el.date.value,
     lieu: el.lieu.value.trim(), titre: el.titre.value,
     clt_match: nombre(el.clt_match.value), finale: el.finale.value, clt_final: nombre(el.clt_final.value),
@@ -805,3 +806,15 @@ afficherPage();
 formulaire.elements.date.addEventListener("input", (e) => {
   if (e.target.value) formulaire.elements.saison.value = saisonDe(e.target.value);
 });
+
+// Liste des saisons du formulaire : de la plus ancienne des résultats jusqu'à 8 saisons après la saison en cours.
+function remplirSaisonsFormulaire(aGarder) {
+  const anneeDe = (s) => Number(String(s).slice(0, 4));
+  const enCours = anneeDe(saisonDe(aujourdhuiIso()));
+  const debut = Math.min(enCours, ...resultats.map((r) => anneeDe(r.saison)).filter((a) => a > 1990));
+  const saisons = [];
+  for (let a = enCours + 8; a >= debut; a--) saisons.push(`${a}-${String(a + 1).slice(2)}`);
+  if (aGarder && !saisons.includes(aGarder)) saisons.push(aGarder);
+  formulaire.elements.saison.replaceChildren(new Option("—", ""), ...saisons.map((s) => new Option(s, s)));
+  formulaire.elements.saison.value = aGarder || "";
+}
