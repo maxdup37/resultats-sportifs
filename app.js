@@ -36,8 +36,11 @@ async function chargerResultats() {
 }
 
 // La base renvoie null pour une date vide ; le reste du code attend des textes.
+// Saison sportive (septembre à août) toujours calculée depuis la date, quand il y en a une :
+// le fichier Excel d'origine mélangeait « 2024-25 » et « 2025 ».
 function normaliserLigne(r) {
-  return { ...r, date: r.date ?? "", series: r.series ?? [] };
+  const date = r.date ?? "";
+  return { ...r, date, saison: date ? saisonDe(date) : r.saison, series: r.series ?? [] };
 }
 
 // ---------- Messages ----------
@@ -284,7 +287,7 @@ function lireFormulaire() {
     score = Math.round(seriesRemplies.reduce((a, b) => a + b, 0) * 10) / 10;
   }
   return {
-    section: el.section.value, categorie: el.categorie.value, saison: el.saison.value.trim(),
+    section: el.section.value, categorie: el.categorie.value, saison: el.date.value ? saisonDe(el.date.value) : el.saison.value.trim(),
     epreuve: el.epreuve.value, competition: el.competition.value.trim(), date: el.date.value,
     lieu: el.lieu.value.trim(), titre: el.titre.value,
     clt_match: nombre(el.clt_match.value), finale: el.finale.value, clt_final: nombre(el.clt_final.value),
@@ -797,3 +800,8 @@ function afficherPage() {
 }
 window.addEventListener("hashchange", afficherPage);
 afficherPage();
+
+// Formulaire : la saison se remplit toute seule quand on choisit la date.
+formulaire.elements.date.addEventListener("input", (e) => {
+  if (e.target.value) formulaire.elements.saison.value = saisonDe(e.target.value);
+});
