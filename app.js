@@ -477,7 +477,7 @@ function echecEnregistrement(error) {
 
 // ---------- Présentation et publications Instagram ----------
 
-const PHOTO = ""; // ex. "photo.jpg" : photo affichée à côté de la présentation (sinon les initiales)
+const PHOTO = "photo.jpg"; // ex. "photo.jpg" : photo affichée à côté de la présentation (sinon les initiales)
 let profil = {};
 
 async function chargerProfil() {

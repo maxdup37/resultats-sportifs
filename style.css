@@ -347,3 +347,4 @@ textarea { font: inherit; font-size: .95rem; padding: .5rem .7rem; border-radius
 .liens-entete { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .pied p + p { margin-top: .5rem; }
 .liens-entete .lien-instagram { margin-top: .3rem; }
+@media (min-width: 801px) { .avatar { width: 120px; height: 120px; } }
