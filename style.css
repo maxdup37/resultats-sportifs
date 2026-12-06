@@ -256,3 +256,11 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
 .graphique svg rect:focus { outline: none; }
 .graphique svg rect:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ib-aide { margin-top: .4rem; padding-top: .35rem; border-top: 1px solid var(--bordure); font-size: .75rem; color: var(--texte-doux); }
+
+/* ---------- Instagram et pied de page ---------- */
+.lien-instagram { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; color: var(--accent); font-weight: 600; text-decoration: none; min-height: 32px; }
+.lien-instagram:hover span { text-decoration: underline; }
+.lien-instagram svg { width: 18px; height: 18px; flex: none; }
+.pied { border-top: 1px solid var(--bordure); background: var(--surface); padding: 1.2rem clamp(1rem, 4vw, 3rem) 1.6rem; text-align: center; color: var(--texte-doux); font-size: .92rem; }
+.pied p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .5rem; }
+.pied .lien-instagram { margin-top: 0; }
