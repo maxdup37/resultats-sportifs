@@ -226,9 +226,28 @@ function afficherResume() {
   $("#compte-int").textContent = intO + intA + intB;
   $("#compte-nat").textContent = natO + natA + natB;
 
-  const competitionsConnues = [...new Set(resultats.map((r) => r.competition).filter(Boolean))].sort();
-  $("#liste-competitions").innerHTML = competitionsConnues.map((c) => `<option value="${echapper(c)}">`).join("");
 }
+
+// Liste déroulante des compétitions du formulaire : toutes celles déjà utilisées (+ celle à garder).
+function remplirCompetitions(aGarder) {
+  const codes = [...new Set([...resultats.map((r) => r.competition), aGarder].filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "fr"));
+  const liste = formulaire.elements.competition;
+  liste.replaceChildren(new Option("— Choisir —", ""), ...codes.map((c) => {
+    const complet = TEXTES.fr["competition." + c];
+    return new Option(complet ? `${c} — ${complet}` : c, c);
+  }));
+}
+
+$("#btn-nouvelle-competition").addEventListener("click", () => {
+  const nom = (prompt("Nom de la nouvelle compétition (par exemple : CdF, WSPS WC, CRég…) :") || "").trim();
+  if (!nom) return;
+  const liste = formulaire.elements.competition;
+  const existante = [...liste.options].find((o) => o.value.toLowerCase() === nom.toLowerCase());
+  if (existante) { liste.value = existante.value; return; }
+  liste.add(new Option(nom, nom));
+  liste.value = nom;
+});
 
 function rafraichir() {
   afficherResume();
@@ -243,6 +262,7 @@ function ouvrirFormulaire(resultat) {
   formulaire.reset();
   idEnCours = resultat ? resultat.id : null;
   $("#formulaire-titre").textContent = resultat ? "Modifier le résultat" : "Ajouter un résultat";
+  remplirCompetitions(resultat && resultat.competition);
   if (resultat) {
     const el = formulaire.elements;
     for (const champ of ["section", "categorie", "saison", "epreuve", "competition", "date", "lieu", "titre",

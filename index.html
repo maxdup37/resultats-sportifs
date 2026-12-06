@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-07-3">
+  <link rel="stylesheet" href="style.css?v=2026-12-07-4">
   <script>
     // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
     (function () {
@@ -254,7 +254,9 @@
         <label>Épreuve
           <select name="epreuve" required><option value="">—</option><option>R4</option><option>R5</option><option>R9</option></select>
         </label>
-        <label>Compétition <input name="competition" list="liste-competitions" required></label>
+        <label>Compétition
+          <span class="champ-avec-bouton"><select name="competition" required></select><button type="button" id="btn-nouvelle-competition" title="Ajouter une compétition à la liste" aria-label="Ajouter une compétition à la liste">+</button></span>
+        </label>
         <label>Date <input type="date" name="date"></label>
         <label>Lieu <input name="lieu"></label>
         <label>Type
@@ -281,7 +283,6 @@
         <p class="aide">Le score total est calculé automatiquement à partir des séries s'il est laissé vide.</p>
       </fieldset>
       <label class="pleine">Observation <input name="observation"></label>
-      <datalist id="liste-competitions"></datalist>
       <div class="actions-formulaire">
         <button type="button" id="btn-annuler">Annuler</button>
         <button type="submit" class="principal" id="btn-enregistrer">Enregistrer</button>
@@ -365,9 +366,9 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="i18n.js?v=2026-12-07-3"></script>
-  <script src="config.js?v=2026-12-07-3"></script>
-  <script src="graphique.js?v=2026-12-07-3"></script>
-  <script src="app.js?v=2026-12-07-3"></script>
+  <script src="i18n.js?v=2026-12-07-4"></script>
+  <script src="config.js?v=2026-12-07-4"></script>
+  <script src="graphique.js?v=2026-12-07-4"></script>
+  <script src="app.js?v=2026-12-07-4"></script>
 </body>
 </html>

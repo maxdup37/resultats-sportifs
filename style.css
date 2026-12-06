@@ -446,3 +446,8 @@ body:not([data-ecran="accueil"]) .liens-entete { font-size: .88rem; }
   .podium-carte .medaille-pastille { grid-row: span 3; margin: 0; align-self: center; width: 38px; height: 38px; }
   .derniers-liste { gap: .6rem; }
 }
+
+/* Formulaire : liste des compétitions + bouton pour en ajouter une */
+.champ-avec-bouton { display: flex; gap: .4rem; }
+.champ-avec-bouton select { flex: 1; min-width: 0; }
+.champ-avec-bouton button { flex: none; width: 2.6rem; padding: 0; font-size: 1.2rem; font-weight: 700; color: var(--accent); }
