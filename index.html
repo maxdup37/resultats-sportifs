@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résultats para-tir — Maxence Dupont</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <div>
+      <h1>Résultats para-tir</h1>
+      <p class="sous-titre">Maxence Dupont · Tireur para-tir, catégorie SH2</p>
+    </div>
+    <dl class="epreuves">
+      <div><dt>R4</dt><dd>10 m carabine à air, debout</dd></div>
+      <div><dt>R5</dt><dd>10 m carabine à air, couché</dd></div>
+      <div><dt>R9</dt><dd>50 m carabine, couché</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="resume" id="resume" aria-label="Résumé"></section>
+
+    <section class="barre-outils" aria-label="Recherche et filtres">
+      <input type="search" id="recherche" placeholder="Rechercher (lieu, compétition, saison, observation…)" aria-label="Rechercher">
+      <select id="filtre-epreuve" aria-label="Filtrer par épreuve">
+        <option value="">Toutes les épreuves</option>
+        <option>R4</option><option>R5</option><option>R9</option>
+      </select>
+      <select id="filtre-section" aria-label="Filtrer par type">
+        <option value="">Tous les résultats</option>
+        <option value="Compétition">Compétitions</option>
+        <option value="Autre">Autres (évaluations, stages…)</option>
+      </select>
+      <button class="principal" id="btn-ajouter">+ Ajouter un résultat</button>
+    </section>
+
+    <p class="compteur" id="compteur"></p>
+
+    <div class="tableau-conteneur">
+      <table id="tableau">
+        <thead>
+          <tr>
+            <th data-tri="date">Date</th>
+            <th data-tri="saison">Saison</th>
+            <th data-tri="epreuve">Épreuve</th>
+            <th data-tri="competition">Compétition</th>
+            <th data-tri="lieu">Lieu</th>
+            <th data-tri="titre">Type</th>
+            <th data-tri="score" class="num">Score</th>
+            <th data-tri="clt_match" class="num">Clt match</th>
+            <th data-tri="clt_final" class="num">Clt final</th>
+            <th>Observation</th>
+            <th><span class="visuellement-cache">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <section class="sauvegarde" aria-label="Sauvegarde des données">
+      <p>Les modifications sont enregistrées dans ce navigateur. Exportez-les pour les garder ou les transférer.</p>
+      <div class="boutons">
+        <button id="btn-exporter">Exporter (JSON)</button>
+        <button id="btn-exporter-csv">Exporter (CSV pour Excel)</button>
+        <label class="bouton">Importer (JSON)<input type="file" id="fichier-import" accept="application/json,.json" hidden></label>
+        <button id="btn-reinitialiser" class="danger">Revenir aux données d'origine</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="formulaire-dialogue">
+    <form id="formulaire" method="dialog">
+      <h2 id="formulaire-titre">Ajouter un résultat</h2>
+      <div class="grille">
+        <label>Type de résultat
+          <select name="section"><option value="Compétition">Compétition</option><option value="Autre">Autre (évaluation, stage…)</option></select>
+        </label>
+        <label>Catégorie
+          <select name="categorie"><option value=""></option><option>Junior</option><option>Sénior</option></select>
+        </label>
+        <label>Saison <input name="saison" placeholder="2026-27"></label>
+        <label>Épreuve
+          <select name="epreuve" required><option value="">—</option><option>R4</option><option>R5</option><option>R9</option></select>
+        </label>
+        <label>Compétition <input name="competition" list="liste-competitions" required></label>
+        <label>Date <input type="date" name="date"></label>
+        <label>Lieu <input name="lieu"></label>
+        <label>Type
+          <select name="titre"><option>Individuel</option><option value="Equipe">Équipe</option></select>
+        </label>
+        <label>Classement match <input type="number" name="clt_match" min="1" step="1"></label>
+        <label>Finale
+          <select name="finale"><option value="">—</option><option value="O">Oui</option><option value="N">Non</option></select>
+        </label>
+        <label>Classement final <input type="number" name="clt_final" min="1" step="1"></label>
+        <label>Score finale <input type="number" name="score_finale" step="0.1"></label>
+      </div>
+      <fieldset>
+        <legend>Séries</legend>
+        <div class="series">
+          <label>S1 <input type="number" name="s1" step="0.1"></label>
+          <label>S2 <input type="number" name="s2" step="0.1"></label>
+          <label>S3 <input type="number" name="s3" step="0.1"></label>
+          <label>S4 <input type="number" name="s4" step="0.1"></label>
+          <label>S5 <input type="number" name="s5" step="0.1"></label>
+          <label>S6 <input type="number" name="s6" step="0.1"></label>
+          <label>Score total <input type="number" name="score" step="0.1" placeholder="auto"></label>
+        </div>
+        <p class="aide">Le score total est calculé automatiquement à partir des séries s'il est laissé vide.</p>
+      </fieldset>
+      <label class="pleine">Observation <input name="observation"></label>
+      <datalist id="liste-competitions"></datalist>
+      <div class="actions-formulaire">
+        <button type="button" id="btn-annuler">Annuler</button>
+        <button type="submit" class="principal" id="btn-enregistrer">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="donnees/resultats.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

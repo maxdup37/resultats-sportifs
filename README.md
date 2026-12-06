@@ -1,30 +1,44 @@
-# Résultats sportifs
+# Résultats para-tir — Maxence Dupont
 
-Dépôt de suivi des résultats sportifs, créé par **Dupont Maxence**.
+Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir en catégorie SH2.
 
-## Contenu
-
-- `donnees/resultats.csv` : les résultats, un match par ligne.
-- `statistiques.py` : calcule victoires, nuls, défaites et points par équipe.
-
-## Format des données
-
-| Colonne | Description |
+| Épreuve | Description |
 |---|---|
-| date | Date du match (AAAA-MM-JJ) |
-| sport | Sport concerné |
-| competition | Nom de la compétition |
-| domicile | Équipe à domicile |
-| exterieur | Équipe à l'extérieur |
-| score_domicile | Score de l'équipe à domicile |
-| score_exterieur | Score de l'équipe à l'extérieur |
+| R4 | 10 m carabine à air, debout, mixte SH2 |
+| R5 | 10 m carabine à air, couché, mixte SH2 |
+| R9 | 50 m carabine, couché, mixte SH2 |
+
+![Aperçu du site](apercu.png)
+
+## Fonctionnalités
+
+- **Tableau des résultats** : 122 résultats importés depuis le fichier Excel (compétitions de 2014 à 2026, évaluations et stages).
+- **Barre de recherche** : lieu, compétition, saison, observation, score… Elle ne tient pas compte des accents ni des majuscules et surligne les termes trouvés.
+- **Filtres** par épreuve (R4, R5, R9) et par type (compétitions ou autres résultats).
+- **Tri** en cliquant sur les en-têtes de colonnes.
+- **Ajouter, modifier, supprimer** un résultat avec un formulaire. Le score total se calcule à partir des 6 séries.
+- **Résumé** : médailles nationales (CdF) et internationales (WSPS), record par épreuve en compétition.
+- **Export** en JSON ou en CSV (ouvrable dans Excel), **import** d'un export JSON.
+
+## Où sont enregistrées les modifications ?
+
+Le site est statique, sans serveur. Les ajouts, modifications et suppressions sont enregistrés **dans le navigateur** (localStorage) :
+ils restent après fermeture de la page, mais uniquement sur cet appareil et ce navigateur.
+Pour les sauvegarder ou les transférer, utilisez **Exporter (JSON)**, puis **Importer (JSON)** sur l'autre appareil.
 
 ## Utilisation
 
-```bash
-python3 statistiques.py
-```
+Ouvrir `index.html` dans un navigateur. Pas d'installation nécessaire.
+
+## Fichiers
+
+- `index.html`, `style.css`, `app.js` : le site.
+- `donnees/resultats.js` : les données d'origine, extraites de « DUPONT Maxence - Résultats paratir sportif v8.xlsx ».
+
+## À venir
+
+- Graphique de l'évolution des scores au tir, par épreuve.
 
 ## Auteur
 
-Dupont Maxence
+Maxence Dupont
