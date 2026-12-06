@@ -540,7 +540,8 @@ function afficherInstagram() {
     return;
   }
   // Intégration officielle d'Instagram : chaque lien devient la publication (photo, légende, lien vers le compte).
-  grille.innerHTML = liens.map((lien) => `<blockquote class="instagram-media" data-instgrm-permalink="${echapper(lien)}" data-instgrm-version="14">
+  // La dernière publication ajoutée (en bas de la liste) s'affiche en premier.
+  grille.innerHTML = [...liens].reverse().map((lien) => `<blockquote class="instagram-media" data-instgrm-permalink="${echapper(lien)}" data-instgrm-version="14">
       <a href="${echapper(lien)}" target="_blank" rel="noopener">${echapper(t("instagram.voir"))}</a></blockquote>`).join("");
   if (window.instgrm) window.instgrm.Embeds.process();
   else if (!document.querySelector("script[src*='instagram.com/embed.js']")) {
