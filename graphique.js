@@ -11,7 +11,7 @@ const etatGraphique = {
   saisonDebut: "",            // "" = première saison disponible
   saisonFin: "",              // "" = dernière saison disponible
   vue: "saison",              // "saison" (moyenne) ou "match" (chaque match)
-  inclureAutres: false,       // inclure évaluations, stages…
+  inclureAutres: false,       // inclure les évaluations
   tendance: true,             // droite de tendance par épreuve
   visibles: new Set(["R4", "R5", "R9"]),
   donnees: [],
