@@ -17,9 +17,15 @@ const formulaire = $("#formulaire");
 
 // ---------- Données ----------
 
+// Les visiteurs ne reçoivent pas les observations (notes personnelles) : seules ces colonnes leur sont demandées.
+const COLONNES_PUBLIQUES = "id,section,categorie,saison,epreuve,competition,date,lieu,titre,clt_match,finale,clt_final,series,score,score_finale,modifie_le";
+let chargementFait = false;
+
 async function chargerResultats() {
+  chargementFait = true;
   $("#compteur").textContent = "Chargement des résultats…";
-  const { data, error } = await base.from("resultats").select("*").order("date", { ascending: false, nullsFirst: false });
+  const { data, error } = await base.from("resultats").select(estAdmin ? "*" : COLONNES_PUBLIQUES)
+    .order("date", { ascending: false, nullsFirst: false });
   if (error) {
     afficherMessage(`Impossible de charger les résultats. Vérifiez votre connexion internet et rechargez la page. (Détail : ${error.message || error.code || "inconnu"})`, "erreur");
     $("#compteur").textContent = "";
@@ -136,7 +142,7 @@ function afficherTableau() {
       <td class="num" data-l="Résultat match">${clt(r.clt_match)}</td>
       <td class="num" data-l="Résultat finale">${clt(r.clt_final)}</td>
       <td class="num" data-l="Score finale">${s(formatScore(r.score_finale))}</td>
-      <td class="observation" data-l="Observation">${s(r.observation)}</td>
+      <td class="observation admin-seulement" data-l="Observation">${s(r.observation)}</td>
       <td class="admin-seulement c-actions"><div class="actions">
         <button data-modifier="${r.id}" aria-label="Modifier" title="Modifier">✎</button>
         <button data-supprimer="${r.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
@@ -154,6 +160,38 @@ function afficherTableau() {
 // et les compétitions internationales (WSPS).
 const estMedaillable = (r) => r.section === "Compétition" && (r.competition === "CdF" || r.competition.startsWith("WSPS"));
 const estInternational = (r) => r.competition.startsWith("WSPS");
+
+// ---------- Palmarès ----------
+
+const NOMS_COMPETITIONS = {
+  "CdF": "Championnat de France",
+  "WSPS WC": "Coupe du monde WSPS",
+  "WSPS WCS": "Championnat du monde WSPS",
+  "WSPS ECS": "Championnat d'Europe WSPS",
+  "WSPS Grand prix": "Grand Prix WSPS",
+};
+const MEDAILLES = { 1: "Or", 2: "Argent", 3: "Bronze" };
+
+function afficherPalmares() {
+  const medailles = resultats
+    .filter((r) => estMedaillable(r) && [1, 2, 3].includes(classementFinal(r)))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const item = (r) => {
+    const place = classementFinal(r);
+    const details = [r.epreuve, r.titre === "Equipe" ? "Équipe" : "Individuel", r.lieu, formatDate(r.date)].filter(Boolean);
+    return `<li>
+      <span class="medaille-pastille medaille-fond-${place}" aria-label="Médaille d'${MEDAILLES[place].toLowerCase()}">${place}</span>
+      <span class="palmares-texte">
+        <strong>${echapper(NOMS_COMPETITIONS[r.competition] || r.competition)}</strong>
+        <span>${MEDAILLES[place]} · ${details.map(echapper).join(" · ")}</span>
+      </span>
+    </li>`;
+  };
+  for (const [id, filtre] of [["#palmares-int", estInternational], ["#palmares-nat", (r) => !estInternational(r)]]) {
+    const liste = medailles.filter(filtre);
+    $(id).innerHTML = liste.length ? liste.map(item).join("") : `<li class="vide">Aucune médaille pour l'instant.</li>`;
+  }
+}
 
 function afficherResume() {
   const competitions = resultats.filter((r) => r.section === "Compétition");
@@ -188,6 +226,7 @@ function afficherResume() {
 
 function rafraichir() {
   afficherResume();
+  afficherPalmares();
   afficherTableau();
   dessinerGraphique(resultats);
 }
@@ -368,7 +407,10 @@ async function mettreAJourCompte(session) {
     const { data } = await base.rpc("est_administrateur");
     estAdmin = data === true;
   }
+  const changement = document.body.classList.contains("admin") !== estAdmin;
   document.body.classList.toggle("admin", estAdmin);
+  // Connexion ou déconnexion : on recharge pour obtenir (ou retirer) les observations.
+  if (!chargementFait || changement) chargerResultats();
   $("#btn-connexion").hidden = !!session;
   $("#btn-deconnexion").hidden = !session;
   $("#compte-etat").textContent = session ? (estAdmin ? "Connecté · modification activée" : "Connecté · lecture seule") : "";
@@ -412,4 +454,5 @@ base.auth.onAuthStateChange((evenement, session) => {
   setTimeout(() => mettreAJourCompte(session), 0);
 });
 
-chargerResultats();
+// Sécurité : si l'état de connexion tarde, on charge quand même la version publique.
+setTimeout(() => { if (!chargementFait) chargerResultats(); }, 2500);

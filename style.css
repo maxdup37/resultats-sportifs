@@ -264,3 +264,21 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
 .pied { border-top: 1px solid var(--bordure); background: var(--surface); padding: 1.2rem clamp(1rem, 4vw, 3rem) 1.6rem; text-align: center; color: var(--texte-doux); font-size: .92rem; }
 .pied p { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .5rem; }
 .pied .lien-instagram { margin-top: 0; }
+
+/* ---------- Palmarès ---------- */
+.palmares { background: var(--surface); border: 1px solid var(--bordure); border-radius: 10px; padding: 1rem 1.2rem 1.2rem; margin-bottom: 1.5rem; }
+.palmares h2 { margin: 0; font-size: 1.1rem; }
+.palmares-sous-titre { margin: .2rem 0 .9rem; font-size: .85rem; color: var(--texte-doux); }
+.palmares-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem 2rem; }
+.palmares h3 { margin: 0 0 .5rem; font-size: .9rem; color: var(--texte-doux); font-weight: 600; }
+.palmares-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.palmares-liste li { display: flex; align-items: center; gap: .7rem; padding: .45rem 0; border-bottom: 1px solid var(--bordure); }
+.palmares-liste li:last-child { border-bottom: 0; }
+.palmares-texte { display: flex; flex-direction: column; min-width: 0; }
+.palmares-texte strong { font-size: .95rem; }
+.palmares-texte span { font-size: .82rem; color: var(--texte-doux); }
+.medaille-pastille { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; color: #1c2330; }
+.medaille-fond-1 { background: #f2c94c; }
+.medaille-fond-2 { background: #cfd6df; }
+.medaille-fond-3 { background: #d89a6a; }
+.palmares-liste .vide { color: var(--texte-doux); font-size: .9rem; padding: .5rem 0; }

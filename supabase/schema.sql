@@ -49,7 +49,10 @@ create policy "suppression administrateur" on public.resultats for delete to aut
 -- Droits d'accès de l'API (les nouveaux projets Supabase ne les donnent plus automatiquement).
 -- Les règles ci-dessus (row level security) restent appliquées par-dessus.
 grant usage on schema public to anon, authenticated;
-grant select on public.resultats to anon, authenticated;
+grant select on public.resultats to authenticated;
+-- Visiteurs : toutes les colonnes sauf « observation » (notes personnelles).
+grant select (id, section, categorie, saison, epreuve, competition, date, lieu, titre, clt_match, finale,
+  clt_final, series, score, score_finale, modifie_le) on public.resultats to anon;
 grant insert, update, delete on public.resultats to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 

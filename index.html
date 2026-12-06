@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1f5fbf">
-  <link rel="stylesheet" href="style.css?v=2026-12-06-3">
+  <link rel="stylesheet" href="style.css?v=2026-12-06-4">
   <script>
     // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
     (function () {
@@ -54,6 +54,21 @@
     <p id="message" class="message" role="status" aria-live="polite" hidden></p>
 
     <section class="resume" id="resume" aria-label="Résumé"></section>
+
+    <section class="palmares" aria-labelledby="titre-palmares">
+      <h2 id="titre-palmares">Palmarès</h2>
+      <p class="palmares-sous-titre">Podiums au Championnat de France et en compétition internationale WSPS</p>
+      <div class="palmares-colonnes">
+        <div>
+          <h3>International</h3>
+          <ol class="palmares-liste" id="palmares-int"></ol>
+        </div>
+        <div>
+          <h3>National</h3>
+          <ol class="palmares-liste" id="palmares-nat"></ol>
+        </div>
+      </div>
+    </section>
 
     <section class="carte-graphique" aria-labelledby="titre-graphique">
       <div class="graphique-entete">
@@ -121,7 +136,7 @@
             <th data-tri="clt_match" class="num">Résultat match</th>
             <th data-tri="clt_final" class="num">Résultat finale</th>
             <th data-tri="score_finale" class="num">Score finale</th>
-            <th>Observation</th>
+            <th class="admin-seulement">Observation</th>
             <th class="admin-seulement"><span class="visuellement-cache">Actions</span></th>
           </tr>
         </thead>
@@ -207,8 +222,8 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="config.js?v=2026-12-06-3"></script>
-  <script src="graphique.js?v=2026-12-06-3"></script>
-  <script src="app.js?v=2026-12-06-3"></script>
+  <script src="config.js?v=2026-12-06-4"></script>
+  <script src="graphique.js?v=2026-12-06-4"></script>
+  <script src="app.js?v=2026-12-06-4"></script>
 </body>
 </html>
