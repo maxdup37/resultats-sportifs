@@ -141,11 +141,16 @@ function dessinerGraphique(resultats) {
   // Lignes et points
   const couche = el("g");
   for (const s of series) {
-    // En vue par saison, une saison sans résultat coupe la ligne (pas de liaison trompeuse).
+    // En vue par saison, une saison sans résultat coupe la ligne pleine (le saut est tracé en pointillés).
     const d = s.points.map((p, i) => {
       const coupe = i === 0 || (etatGraphique.vue === "saison" && p.x - s.points[i - 1].x > 1);
       return `${coupe ? "M" : "L"}${X(p.x).toFixed(1)},${Y(p.valeur).toFixed(1)}`;
     }).join("");
+    // Saisons sans résultat : les points de part et d'autre sont reliés en pointillés.
+    const sauts = s.points.slice(1).map((p, i) => [s.points[i], p])
+      .filter(([a, b]) => etatGraphique.vue === "saison" && b.x - a.x > 1)
+      .map(([a, b]) => `M${X(a.x).toFixed(1)},${Y(a.valeur).toFixed(1)}L${X(b.x).toFixed(1)},${Y(b.valeur).toFixed(1)}`).join("");
+    if (sauts) couche.append(el("path", { d: sauts, class: "g-ligne g-ligne-pointilles", stroke: s.couleur }));
     couche.append(el("path", { d, class: "g-ligne", stroke: s.couleur }));
     for (const p of s.points) {
       couche.append(el("circle", { cx: X(p.x), cy: Y(p.valeur), r: etatGraphique.vue === "match" ? 3.5 : 4.5,
