@@ -459,3 +459,10 @@ body:not([data-ecran="accueil"]) .liens-entete { font-size: .88rem; }
 .tendance-resume strong { color: var(--texte); }
 .tendance-titre { font-weight: 600; }
 .cle-tendance { height: 0; border-top: 2px dashed; background: none !important; }
+
+/* Fiches : les boutons ✎ ⧉ ✕ restent sur la ligne du titre, les infos prennent toute la largeur ;
+   l'observation passe sous son libellé pour avoir toute la place. */
+.vue-fiches td:not(.c-competition, .c-actions) { grid-column: 1 / -1; }
+.vue-fiches td.c-actions { grid-row: 1; align-self: center; }
+.vue-fiches td.observation[data-l] { padding-left: 0; padding-top: .3rem; }
+.vue-fiches td.observation[data-l]::before { float: none; display: block; width: auto; margin: 0 0 .1rem; }
