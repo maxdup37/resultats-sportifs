@@ -131,7 +131,7 @@ const TEXTES = {
     "tableau.aucun": "Aucun résultat ne correspond à la recherche.",
     "col.date": "Date", "col.saison": "Saison", "col.epreuve": "Épreuve", "col.competition": "Compétition",
     "col.lieu": "Lieu", "col.type": "Type", "col.score": "Score", "col.series": "Séries",
-    "col.clt_match": "Résultat match", "col.clt_final": "Résultat finale", "col.score_finale": "Score finale",
+    "col.clt_match": "Classement match", "col.clt_final": "Classement finale", "col.score_finale": "Score finale",
     "col.observation": "Observation", "col.actions": "Actions",
     "series.aria": "Séries : {v}",
     "series.vide": "vide",

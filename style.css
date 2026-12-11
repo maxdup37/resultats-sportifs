@@ -466,3 +466,12 @@ body:not([data-ecran="accueil"]) .liens-entete { font-size: .88rem; }
 .vue-fiches td.c-actions { grid-row: 1; align-self: center; }
 .vue-fiches td.observation[data-l] { padding-left: 0; padding-top: .3rem; }
 .vue-fiches td.observation[data-l]::before { float: none; display: block; width: auto; margin: 0 0 .1rem; }
+
+/* Ordinateur : la page Résultats s'élargit et les colonnes longues passent à la ligne,
+   pour voir toute la ligne du tableau sans défiler sur le côté. */
+body[data-ecran="resultats"] main { max-width: 1680px; padding-left: clamp(.6rem, 2vw, 1.5rem); padding-right: clamp(.6rem, 2vw, 1.5rem); }
+body:not(.vue-fiches) #tableau :is(td.c-lieu, td.c-competition) { white-space: normal; min-width: 6.5rem; max-width: 11rem; }
+body:not(.vue-fiches) #tableau td.observation { min-width: 6.5rem; max-width: 15rem; position: static; background: transparent; box-shadow: none; }
+body:not(.vue-fiches) #tableau :is(th, td) { padding-left: .38rem; padding-right: .38rem; }
+body:not(.vue-fiches) #tableau th.num { max-width: 5.4rem; letter-spacing: .02em; }
+body:not(.vue-fiches) #tableau .series { gap: 0 .5rem; }

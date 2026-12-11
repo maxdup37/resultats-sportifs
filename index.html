@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-11-2">
+  <link rel="stylesheet" href="style.css?v=2026-12-11-3">
   <script>
     // Thème appliqué avant l'affichage (évite un flash) : choix enregistré, sinon réglage du téléphone/ordinateur.
     (function () {
@@ -207,8 +207,8 @@
               <th data-tri="titre" data-i18n="col.type">Type</th>
               <th data-tri="score" class="num" data-i18n="col.score">Score</th>
               <th data-i18n="col.series">Séries</th>
-              <th data-tri="clt_match" class="num" data-i18n="col.clt_match">Résultat match</th>
-              <th data-tri="clt_final" class="num" data-i18n="col.clt_final">Résultat finale</th>
+              <th data-tri="clt_match" class="num" data-i18n="col.clt_match">Classement match</th>
+              <th data-tri="clt_final" class="num" data-i18n="col.clt_final">Classement finale</th>
               <th data-tri="score_finale" class="num" data-i18n="col.score_finale">Score finale</th>
               <th class="admin-seulement" data-i18n="col.observation">Observation</th>
               <th class="admin-seulement"><span class="visuellement-cache" data-i18n="col.actions">Actions</span></th>
@@ -264,11 +264,11 @@
         <label>Type
           <select name="titre"><option>Individuel</option><option value="Equipe">Équipe</option></select>
         </label>
-        <label>Résultat match <input type="number" name="clt_match" min="1" step="1"></label>
+        <label>Classement match <input type="number" name="clt_match" min="1" step="1"></label>
         <label>Finale
           <select name="finale"><option value="">—</option><option value="O">Oui</option><option value="N">Non</option></select>
         </label>
-        <label>Résultat finale <input type="number" name="clt_final" min="1" step="1"></label>
+        <label>Classement finale <input type="number" name="clt_final" min="1" step="1"></label>
         <label>Score finale <input type="number" name="score_finale" step="0.1"></label>
       </div>
       <fieldset>
@@ -368,9 +368,9 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="i18n.js?v=2026-12-11-2"></script>
-  <script src="config.js?v=2026-12-11-2"></script>
-  <script src="graphique.js?v=2026-12-11-2"></script>
-  <script src="app.js?v=2026-12-11-2"></script>
+  <script src="i18n.js?v=2026-12-11-3"></script>
+  <script src="config.js?v=2026-12-11-3"></script>
+  <script src="graphique.js?v=2026-12-11-3"></script>
+  <script src="app.js?v=2026-12-11-3"></script>
 </body>
 </html>
