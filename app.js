@@ -750,10 +750,14 @@ function delaiTexte(c, aujourdhui) {
   return jours === 1 ? t("calendrier.demain") : t("calendrier.dans", { n: jours });
 }
 
+const MOTS_INTERNATIONAL = /wsps|world|monde|europ|grand ?prix|paralymp|international/i;
+const estInternationaleCalendrier = (c) => MOTS_INTERNATIONAL.test(`${c.competition} ${codeCompetition(c.competition)} ${c.note || ""}`);
+
 function afficherCalendrier() {
   const section = $("#section-calendrier");
   const aujourdhui = aujourdhuiIso();
-  const prochaine = calendrier.find((c) => (c.date_fin || c.date_debut) >= aujourdhui);
+  // Bannière : la prochaine compétition internationale (WSPS, Coupe/Championnat du monde ou d'Europe, Grand Prix…).
+  const prochaine = calendrier.find((c) => (c.date_fin || c.date_debut) >= aujourdhui && estInternationaleCalendrier(c));
   const lienProchaine = $("#hero-prochaine");
   lienProchaine.hidden = !prochaine;
   if (prochaine) {
