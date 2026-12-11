@@ -391,20 +391,25 @@ $("#btn-exporter-csv").addEventListener("click", () => {
   telecharger("resultats-paratir.csv", "﻿" + [entetes.join(";"), ...lignes].join("\r\n"), "text/csv");
 });
 
-// ---------- Affichage sur téléphone : fiches ou tableau ----------
+// ---------- Affichage des résultats : fiches ou tableau ----------
+// Choix mémorisé séparément sur téléphone (fiches par défaut) et sur ordinateur (tableau par défaut).
 
+const ecranEtroit = window.matchMedia("(max-width: 700px)");
+const cleVue = () => (ecranEtroit.matches ? "vue-resultats" : "vue-resultats-ordinateur");
 function appliquerVueResultats(vue, enregistrer) {
   document.body.classList.toggle("vue-fiches", vue === "fiches");
   document.querySelector(`[name=vue-resultats][value=${vue}]`).checked = true;
-  if (enregistrer) { try { localStorage.setItem("vue-resultats", vue); } catch (e) { /* navigation privée */ } }
+  if (enregistrer) { try { localStorage.setItem(cleVue(), vue); } catch (e) { /* navigation privée */ } }
+}
+function vueMemorisee() {
+  let vue = ecranEtroit.matches ? "fiches" : "tableau";
+  try { const v = localStorage.getItem(cleVue()); if (v === "fiches" || v === "tableau") vue = v; } catch (e) { /* ignoré */ }
+  return vue;
 }
 document.querySelectorAll("[name=vue-resultats]").forEach((radio) =>
   radio.addEventListener("change", (e) => appliquerVueResultats(e.target.value, true)));
-{
-  let vue = "fiches";
-  try { vue = localStorage.getItem("vue-resultats") === "tableau" ? "tableau" : "fiches"; } catch (e) { /* ignoré */ }
-  appliquerVueResultats(vue, false);
-}
+ecranEtroit.addEventListener("change", () => appliquerVueResultats(vueMemorisee(), false));
+appliquerVueResultats(vueMemorisee(), false);
 
 // ---------- Mode clair / sombre ----------
 

@@ -278,7 +278,6 @@ main { max-width: 1200px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2.5rem)
 .barre-outils select { background: var(--surface-2); }
 .ligne-compteur { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 .6rem; }
 .compteur { color: var(--texte-doux); font-size: .88rem; margin: 0; }
-#choix-vue { display: none; }
 
 .tableau-conteneur { overflow: auto; max-height: 70vh; border: 1px solid var(--bordure); border-radius: 12px; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; }
@@ -312,29 +311,29 @@ tbody tr:hover td.admin-seulement { background: var(--accent-fond); }
 .sauvegarde { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; margin-top: .9rem; }
 .sauvegarde p { margin: 0; color: var(--texte-doux); font-size: .82rem; }
 
-/* Téléphone : chaque résultat devient une fiche (sauf si « Tableau » est choisi) */
-@media (max-width: 700px) {
-  #choix-vue { display: inline-flex; }
-  .vue-fiches .tableau-conteneur { border: 0; overflow: visible; max-height: none; }
-  .vue-fiches table, .vue-fiches tbody { display: block; }
-  .vue-fiches thead { display: none; }
-  .vue-fiches tbody tr {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem;
-    background: var(--surface-2); border: 1px solid var(--bordure); border-radius: 14px;
-    padding: .75rem .9rem; margin-bottom: .6rem;
-  }
-  .vue-fiches tbody tr:hover { background: var(--surface-2); }
-  .vue-fiches td { grid-column: 1; display: block; border: 0; padding: .12rem 0; white-space: normal; text-align: left; font-size: .92rem; }
-  .vue-fiches td[data-l] { padding-left: 8.2rem; }
-  .vue-fiches td.num { text-align: left; }
-  .vue-fiches td[data-l]::before { content: attr(data-l); float: left; width: 7.8rem; margin-left: -8.2rem; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
-  .vue-fiches td:empty { display: none; }
-  .vue-fiches td.c-competition { order: -1; font-weight: 700; font-size: 1.02rem; padding-bottom: .3rem; }
-  .vue-fiches td.observation { min-width: 0; max-width: none; }
-  .vue-fiches td.c-actions { grid-column: 2; grid-row: 1 / span 3; position: static; box-shadow: none; background: none; align-self: start; }
-  .vue-fiches tbody tr:hover td.admin-seulement { background: none; }
-  .vue-fiches td.vide { display: block; grid-column: 1 / -1; }
+/* Vue « Fiches » : chaque résultat devient une carte (choix mémorisé, ordinateur et téléphone) */
+.vue-fiches .tableau-conteneur { border: 0; overflow: visible; max-height: none; }
+.vue-fiches table { display: block; }
+.vue-fiches thead { display: none; }
+.vue-fiches tbody tr {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .75rem;
+  background: var(--surface-2); border: 1px solid var(--bordure); border-radius: 14px;
+  padding: .75rem .9rem; margin-bottom: .6rem;
 }
+.vue-fiches tbody tr:hover { background: var(--surface-2); }
+.vue-fiches td { grid-column: 1; display: block; border: 0; padding: .12rem 0; white-space: normal; text-align: left; font-size: .92rem; }
+.vue-fiches td[data-l] { padding-left: 8.2rem; }
+.vue-fiches td.num { text-align: left; }
+.vue-fiches td[data-l]::before { content: attr(data-l); float: left; width: 7.8rem; margin-left: -8.2rem; color: var(--texte-doux); font-size: .82rem; padding-top: .1rem; }
+.vue-fiches td:empty { display: none; }
+.vue-fiches td.c-competition { order: -1; font-weight: 700; font-size: 1.02rem; padding-bottom: .3rem; }
+.vue-fiches td.observation { min-width: 0; max-width: none; }
+.vue-fiches td.c-actions { grid-column: 2; grid-row: 1 / span 3; position: static; box-shadow: none; background: none; align-self: start; }
+.vue-fiches tbody tr:hover td.admin-seulement { background: none; }
+.vue-fiches td.vide { display: block; grid-column: 1 / -1; }
+.vue-fiches tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: .75rem; align-items: start; }
+.vue-fiches tbody tr { margin-bottom: 0; }
+@media (max-width: 700px) { .vue-fiches tbody { display: block; } .vue-fiches tbody tr { margin-bottom: .6rem; } }
 
 /* ---------- Instagram ---------- */
 .instagram-entete { display: flex; justify-content: space-between; align-items: flex-end; gap: .5rem; flex-wrap: wrap; }
