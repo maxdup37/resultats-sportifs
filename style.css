@@ -476,3 +476,49 @@ body:not(.vue-fiches) #tableau :is(th, td) { padding-left: .38rem; padding-right
 body:not(.vue-fiches) #tableau th { letter-spacing: .02em; }
 body:not(.vue-fiches) #tableau th.num { max-width: none; width: 1px; }
 body:not(.vue-fiches) #tableau .series { gap: 0 .5rem; }
+
+/* ---------- Progression : chiffres par épreuve ---------- */
+.stats-epreuves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+.stats-carte { position: relative; overflow: hidden; border: 1px solid var(--bordure); border-radius: 14px; background: var(--surface-2); padding: 1rem 1.1rem 1.1rem; }
+.stats-carte::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c, var(--accent)); }
+.stats-titre { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; font-size: .95rem; font-weight: 600; }
+.badge-epreuve { display: inline-grid; place-items: center; padding: .15rem .55rem; border-radius: 8px; background: var(--c); color: #fff;
+  font: 700 1rem var(--titre); letter-spacing: .03em; }
+.stats-carte dl { margin: 0; display: grid; gap: .65rem; }
+.stats-ligne { display: grid; gap: .05rem; }
+.stats-ligne dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texte-doux); font-weight: 600; }
+.stats-ligne dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; }
+.stats-ligne dd strong { font: 700 1.5rem/1.1 var(--titre); font-variant-numeric: tabular-nums; }
+.stats-record dd strong { font-size: 2.2rem; color: var(--c); }
+.stats-ligne dd span { font-size: .82rem; color: var(--texte-doux); }
+.ecart { font-weight: 600; }
+.stats-ligne dd .ecart.hausse { color: #1f9d55; }
+.stats-ligne dd .ecart.baisse { color: #d64545; }
+
+/* ---------- Progression : historique des records ---------- */
+.records-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.2rem 1.6rem; }
+.records-liste { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.records-liste li { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: baseline; padding: .45rem 0; }
+.records-liste li::before { content: ""; position: absolute; left: calc(-.9rem - 6px); top: .85rem; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--c); }
+.records-liste li.record-actuel::before { background: var(--c); }
+.record-score { font: 700 1.25rem var(--titre); font-variant-numeric: tabular-nums; }
+.record-actuel .record-score { color: var(--c); font-size: 1.45rem; }
+.record-gain { font-size: .8rem; font-weight: 700; color: #1f9d55; }
+.record-detail { grid-column: 1 / -1; font-size: .8rem; color: var(--texte-doux); }
+.records-liste li.vide-texte::before { display: none; }
+
+/* ---------- Contact ---------- */
+.contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.contact p:not(.surtitre) { margin: .4rem 0 0; color: var(--texte-doux); max-width: 56ch; }
+.contact .lien-mail { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; padding: .75rem 1.2rem; border-radius: 999px;
+  font-weight: 600; word-break: break-all; }
+.contact .lien-mail { background: var(--principal); color: #fff; border: 1px solid var(--principal); }
+.contact .lien-mail:hover { filter: brightness(1.1); }
+.contact .lien-mail svg { width: 20px; height: 20px; flex: none; }
+
+/* Calendrier : bouton « + Résultat » ; formulaire : alerte doublon */
+.bouton-resultat { white-space: nowrap; font-size: .8rem; font-weight: 700; color: var(--accent); }
+.alerte-doublon { margin: .8rem 0 0; padding: .7rem .9rem; border-radius: 10px; background: #fff4d6; color: #6b4b00; border: 1px solid #f0d27a; font-size: .9rem; }
+[data-theme="dark"] .alerte-doublon { background: #3a2f12; color: #f5dc9a; border-color: #6b5a24; }
+@media (max-width: 700px) { .bouton-resultat .texte-large { display: none; } }

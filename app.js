@@ -8,6 +8,7 @@ const base = window.supabase.createClient(window.CONFIG_SUPABASE.url, window.CON
 let resultats = [];
 let estAdmin = false;
 let idEnCours = null; // null = ajout, sinon id du résultat modifié
+let doublonAccepte = null; // doublon signalé : un second clic sur « Enregistrer » confirme
 let tri = { champ: "date", sens: -1 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -104,8 +105,10 @@ function resultatsFiltres() {
   const termes = normaliser($("#recherche").value).split(/\s+/).filter(Boolean);
   const epreuve = $("#filtre-epreuve").value;
   const section = $("#filtre-section").value;
+  const saison = $("#filtre-saison").value;
   const liste = resultats.filter((r) => {
     if (epreuve && r.epreuve !== epreuve) return false;
+    if (saison && r.saison !== saison) return false;
     if (section && r.section !== section) return false;
     if (!termes.length) return true;
     const texte = normaliser([r.saison, r.epreuve, r.competition, r.lieu, r.titre, r.observation,
@@ -254,25 +257,102 @@ $("#btn-nouvelle-competition").addEventListener("click", () => {
 });
 
 function rafraichir() {
+  remplirFiltreSaisons();
   afficherResume();
   afficherPalmares();
   afficherTableau();
+  afficherStatsEpreuves();
+  afficherRecords();
   dessinerGraphique(resultats);
+}
+
+// Liste « Toutes les saisons » de la page Résultats (de la plus récente à la plus ancienne).
+function remplirFiltreSaisons() {
+  const liste = $("#filtre-saison");
+  const choisie = liste.value;
+  const saisons = [...new Set(resultats.map((r) => r.saison).filter(Boolean))].sort().reverse();
+  liste.replaceChildren(new Option(t("outils.saisons-toutes"), ""), ...saisons.map((s) => new Option(s, s)));
+  liste.options[0].dataset.i18n = "outils.saisons-toutes";
+  liste.value = saisons.includes(choisie) ? choisie : "";
+}
+
+// ---------- Progression : statistiques par épreuve et historique des records ----------
+
+// Matchs individuels en compétition avec un score, du plus ancien au plus récent.
+const matchsIndividuels = (ep) => resultats
+  .filter((r) => r.section === "Compétition" && r.titre === "Individuel" && r.score != null && r.epreuve === ep)
+  .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+const COULEUR_EPREUVE = { R4: "var(--serie-1)", R5: "var(--serie-2)", R9: "var(--serie-3)" };
+const placeTexte = (n) => t(n === 1 ? "stats.place-1" : "stats.place", { n });
+const ecartTexte = (d) => (d > 0 ? "+" : d < 0 ? "−" : "±") + nombreTexte(Math.abs(d));
+const anneeDe = (r) => (r.date ? r.date.slice(0, 4) : r.saison || "");
+
+function afficherStatsEpreuves() {
+  $("#stats-epreuves").innerHTML = EPREUVES.map((ep) => {
+    const matchs = matchsIndividuels(ep);
+    const entete = `<h3 class="stats-titre"><span class="badge-epreuve" style="--c:${COULEUR_EPREUVE[ep]}">${ep}</span> ${echapper(t("epreuve." + ep))}</h3>`;
+    if (!matchs.length) return `<article class="stats-carte">${entete}<p class="vide-texte">${echapper(t("stats.aucun"))}</p></article>`;
+    const record = matchs.reduce((m, r) => (r.score > m.score ? r : m));
+    // Moyenne de la dernière saison jouée, comparée à la saison jouée précédente.
+    const parSaison = new Map();
+    for (const r of matchs) { if (!parSaison.has(r.saison)) parSaison.set(r.saison, []); parSaison.get(r.saison).push(r.score); }
+    const saisons = [...parSaison.keys()].sort();
+    const moyenne = (s) => parSaison.get(s).reduce((a, b) => a + b, 0) / parSaison.get(s).length;
+    const derniere = saisons[saisons.length - 1], precedente = saisons[saisons.length - 2];
+    const ecart = precedente ? moyenne(derniere) - moyenne(precedente) : null;
+    // Meilleur classement : en international (WSPS) s'il y en a, sinon toutes compétitions.
+    const classes = matchs.filter((r) => classementFinal(r) ?? r.clt_match);
+    const internationaux = classes.filter(estInternational);
+    const pool = internationaux.length ? internationaux : classes;
+    const place = (r) => classementFinal(r) ?? r.clt_match;
+    const meilleur = pool.length ? pool.reduce((m, r) => (place(r) < place(m) || (place(r) === place(m) && r.date > m.date) ? r : m)) : null;
+    const ligne = (libelle, valeur, detail, classe = "") => `<div class="stats-ligne ${classe}"><dt>${echapper(libelle)}</dt><dd><strong>${valeur}</strong>${detail ? `<span>${detail}</span>` : ""}</dd></div>`;
+    return `<article class="stats-carte" style="--c:${COULEUR_EPREUVE[ep]}">${entete}<dl>
+      ${ligne(t("stats.record"), echapper(formatScore(record.score)), echapper([nomCompetition(record.competition), anneeDe(record)].filter(Boolean).join(" · ")), "stats-record")}
+      ${ligne(t("stats.moyenne", { s: derniere }), echapper(nombreTexte(moyenne(derniere))),
+        ecart == null ? "" : `<span class="ecart ${ecart > 0 ? "hausse" : ecart < 0 ? "baisse" : ""}">${echapper(t("stats.vs", { d: ecartTexte(ecart), s: precedente }))}</span>`)}
+      ${meilleur ? ligne(t("stats.meilleur-clt"), echapper(placeTexte(place(meilleur))), echapper([nomCompetition(meilleur.competition), anneeDe(meilleur)].filter(Boolean).join(" · "))) : ""}
+      ${ligne(t("stats.matchs"), matchs.length, echapper(t("stats.matchs-detail", { a: anneeDe(matchs[0]) })))}
+    </dl></article>`;
+  }).join("");
+}
+
+function afficherRecords() {
+  $("#records-historique").innerHTML = EPREUVES.map((ep) => {
+    const records = [];
+    let meilleur = null;
+    for (const r of matchsIndividuels(ep)) {
+      if (meilleur == null || r.score > meilleur) { records.push({ r, gain: meilleur == null ? null : r.score - meilleur }); meilleur = r.score; }
+    }
+    const items = records.reverse().map(({ r, gain }, i) => `<li class="${i === 0 ? "record-actuel" : ""}">
+        <span class="record-score">${echapper(formatScore(r.score))}</span>
+        <span class="record-gain">${echapper(gain == null ? t("records.premier") : ecartTexte(gain))}</span>
+        <span class="record-detail">${echapper([formatDate(r.date), nomCompetition(r.competition), r.lieu].filter(Boolean).join(" · "))}</span>
+      </li>`).join("");
+    return `<div class="records-colonne" style="--c:${COULEUR_EPREUVE[ep]}">
+      <h3 class="stats-titre"><span class="badge-epreuve" style="--c:${COULEUR_EPREUVE[ep]}">${ep}</span> ${echapper(t("epreuve." + ep))}</h3>
+      <ol class="records-liste">${items || `<li class="vide-texte">${echapper(t("records.aucun"))}</li>`}</ol></div>`;
+  }).join("");
 }
 
 // ---------- Formulaire (ajouter / modifier) ----------
 
-// copie = true : nouveau résultat prérempli à partir d'un existant (bouton ⧉ Dupliquer).
-function ouvrirFormulaire(resultat, copie = false) {
+// mode « copie » : nouveau résultat prérempli à partir d'un existant (bouton ⧉ Dupliquer).
+// mode « prerempli » : nouveau résultat dont seuls quelques champs sont remplis (depuis le calendrier).
+function ouvrirFormulaire(resultat, mode = null) {
   formulaire.reset();
-  idEnCours = resultat && !copie ? resultat.id : null;
-  $("#formulaire-titre").textContent = copie ? "Dupliquer le résultat" : resultat ? "Modifier le résultat" : "Ajouter un résultat";
+  doublonAccepte = null;
+  $("#alerte-doublon").hidden = true;
+  const copie = mode === "copie";
+  idEnCours = resultat && !mode ? resultat.id : null;
+  $("#formulaire-titre").textContent = copie ? "Dupliquer le résultat" : resultat && !mode ? "Modifier le résultat" : "Ajouter un résultat";
   remplirCompetitions(resultat && resultat.competition);
   remplirSaisonsFormulaire(resultat && resultat.saison);
   if (resultat) {
     const el = formulaire.elements;
     for (const champ of ["section", "categorie", "saison", "epreuve", "competition", "date", "lieu", "titre",
       "clt_match", "finale", "clt_final", "score_finale", "score", "observation"]) {
+      if (mode === "prerempli" && !(champ in resultat)) continue;
       el[champ].value = resultat[champ] ?? "";
     }
     (resultat.series || []).forEach((v, i) => { el["s" + (i + 1)].value = v ?? ""; });
@@ -308,6 +388,20 @@ formulaire.addEventListener("submit", async (e) => {
   if (!formulaire.reportValidity()) return;
   const donnees = { ...lireFormulaire(), modifie_le: new Date().toISOString() };
   donnees.date = donnees.date || null;
+  // Alerte doublon : même date, même épreuve, même type et même score qu'un résultat déjà enregistré.
+  const doublon = resultats.find((r) => r.id !== idEnCours && r.date && r.date === donnees.date && r.epreuve === donnees.epreuve
+    && r.titre === donnees.titre && r.score === donnees.score && r.score_finale === donnees.score_finale);
+  const signature = JSON.stringify([donnees.date, donnees.epreuve, donnees.titre, donnees.score, donnees.score_finale]);
+  if (doublon && doublonAccepte !== signature) {
+    doublonAccepte = signature;
+    const alerte = $("#alerte-doublon");
+    alerte.textContent = `⚠ Ce résultat existe peut-être déjà : ${[doublon.competition, doublon.epreuve, nomType(doublon.titre), formatDate(doublon.date),
+      doublon.lieu, doublon.score != null ? formatScore(doublon.score) + " pts" : ""].filter(Boolean).join(" · ")}. `
+      + "Cliquez à nouveau sur « Enregistrer » pour l'enregistrer quand même.";
+    alerte.hidden = false;
+    alerte.scrollIntoView({ block: "nearest" });
+    return;
+  }
   const bouton = $("#btn-enregistrer");
   bouton.disabled = true;
   bouton.textContent = "Enregistrement…";
@@ -339,7 +433,7 @@ corpsTableau.addEventListener("click", (e) => {
   const bouton = e.target.closest("button");
   if (!bouton) return;
   if (bouton.dataset.dupliquer) {
-    ouvrirFormulaire(resultats.find((r) => r.id === Number(bouton.dataset.dupliquer)), true);
+    ouvrirFormulaire(resultats.find((r) => r.id === Number(bouton.dataset.dupliquer)), "copie");
   } else if (bouton.dataset.modifier) {
     ouvrirFormulaire(resultats.find((r) => r.id === Number(bouton.dataset.modifier)));
   } else if (bouton.dataset.supprimer) {
@@ -368,7 +462,7 @@ document.querySelectorAll("th[data-tri]").forEach((th) => {
   });
 });
 
-["#recherche", "#filtre-epreuve", "#filtre-section"].forEach((sel) => $(sel).addEventListener("input", afficherTableau));
+["#recherche", "#filtre-epreuve", "#filtre-saison", "#filtre-section"].forEach((sel) => $(sel).addEventListener("input", afficherTableau));
 
 // ---------- Export CSV ----------
 
@@ -694,6 +788,7 @@ function afficherCalendrier() {
         ${c.note ? `<span class="calendrier-note">${echapper(c.note)}</span>` : ""}
       </span>
       <span class="actions admin-seulement">
+        ${c.date_debut <= aujourdhui ? `<button data-resultat-calendrier="${c.id}" class="bouton-resultat" title="Ajouter le résultat de cette compétition" aria-label="Ajouter le résultat de cette compétition">+<span class="texte-large"> Résultat</span></button>` : ""}
         <button data-modifier-calendrier="${c.id}" aria-label="Modifier" title="Modifier">✎</button>
         <button data-supprimer-calendrier="${c.id}" class="danger" aria-label="Supprimer" title="Supprimer">✕</button>
       </span>
@@ -715,7 +810,9 @@ $("#btn-ajouter-calendrier").addEventListener("click", () => ouvrirCalendrier(nu
 $("#calendrier-liste").addEventListener("click", async (e) => {
   const bouton = e.target.closest("button");
   if (!bouton) return;
-  if (bouton.dataset.modifierCalendrier) {
+  if (bouton.dataset.resultatCalendrier) {
+    ajouterResultatDepuisCalendrier(calendrier.find((c) => c.id === Number(bouton.dataset.resultatCalendrier)));
+  } else if (bouton.dataset.modifierCalendrier) {
     ouvrirCalendrier(calendrier.find((c) => c.id === Number(bouton.dataset.modifierCalendrier)));
   } else if (bouton.dataset.supprimerCalendrier) {
     const id = Number(bouton.dataset.supprimerCalendrier);
@@ -728,6 +825,28 @@ $("#calendrier-liste").addEventListener("click", async (e) => {
     afficherMessage("Compétition supprimée du calendrier.", "succes");
   }
 });
+
+// Compétition du calendrier (texte libre) -> code utilisé dans les résultats (CdF, WSPS WC…) quand on le reconnaît.
+function codeCompetition(texte) {
+  const cherche = normaliser(texte).trim();
+  const codes = new Set([...resultats.map((r) => r.competition),
+    ...Object.keys(TEXTES.fr).filter((k) => k.startsWith("competition.")).map((k) => k.slice(12))]);
+  for (const code of codes) {
+    if (!code) continue;
+    if ([code, TEXTES.fr["competition." + code], TEXTES.en["competition." + code]].some((n) => n && normaliser(n) === cherche)) return code;
+  }
+  return texte;
+}
+
+function ajouterResultatDepuisCalendrier(c) {
+  const epreuves = EPREUVES.filter((ep) => (c.epreuves || "").toUpperCase().includes(ep));
+  const dernier = [...resultats].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+  ouvrirFormulaire({
+    section: "Compétition", titre: "Individuel", competition: codeCompetition(c.competition), date: c.date_debut,
+    saison: saisonDe(c.date_debut), lieu: c.lieu || "", categorie: (dernier && dernier.categorie) || "",
+    ...(epreuves.length === 1 ? { epreuve: epreuves[0] } : {}),
+  }, "prerempli");
+}
 
 $("#calendrier-formulaire").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -775,6 +894,12 @@ $("#btn-partage-copier").addEventListener("click", async () => {
   }
   $("#btn-partage-copier").textContent = t("partage.copie");
 });
+
+// ---------- Contact ----------
+// Adresse assemblée ici (et non écrite telle quelle dans la page) pour limiter les robots qui collectent les e-mails.
+const MAIL_CONTACT = ["maxence-h.dupont", "wanadoo.fr"].join("@");
+document.querySelectorAll(".lien-mail").forEach((a) => { a.href = "mailto:" + MAIL_CONTACT; });
+document.querySelectorAll(".adresse-mail").forEach((n) => { n.textContent = MAIL_CONTACT; });
 
 // ---------- Langue ----------
 
