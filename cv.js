@@ -117,4 +117,21 @@ function remplir(resultats, profil, calendrier) {
   $("#cv-pied").textContent = `Données à jour au ${formatDate(aujourdhui)} · version en ligne toujours à jour : maxdup37.github.io/resultats-sportifs/cv.html`;
 }
 
-charger();
+// Réservé à l'administrateur : la session est celle du site (même adresse, même navigateur).
+async function demarrer() {
+  const { data: { session } } = await base.auth.getSession();
+  let admin = false;
+  if (session) {
+    const { data } = await base.rpc("est_administrateur");
+    admin = data === true;
+  }
+  if (!admin) {
+    $("#acces-refuse").hidden = false;
+    $("#etat").textContent = "Réservé à l'administrateur.";
+    return;
+  }
+  $("#cv").hidden = false;
+  charger();
+}
+
+demarrer();

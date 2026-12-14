@@ -15,6 +15,12 @@ a { color: inherit; text-decoration: none; }
 .feuille { width: 210mm; min-height: 297mm; margin: 1.5rem auto; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.18); padding: 0 0 5mm; }
 .feuille[aria-busy="true"] { opacity: .5; }
 
+/* Accès refusé (visiteur non connecté) */
+.acces-refuse { max-width: 32rem; margin: 3rem auto; padding: 2rem; background: #fff; border-radius: 4mm; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+.acces-refuse h1 { color: var(--nuit); font-size: 26pt; }
+.acces-refuse p { color: var(--doux); font-size: 11pt; }
+.bouton-retour { display: inline-block; margin-top: 1rem; padding: .6rem 1.2rem; border-radius: 999px; background: var(--nuit); color: #fff; font-weight: 600; }
+
 /* En-tête */
 .cv-entete { display: grid; grid-template-columns: auto 1fr auto; gap: 7mm; align-items: center; padding: 6.5mm 12mm 6mm;
   background: linear-gradient(135deg, var(--nuit), var(--nuit-2)); color: #fff; }
