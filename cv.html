@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="cv.css?v=2026-12-14-1">
+  <link rel="stylesheet" href="cv.css?v=2026-12-14-2">
 </head>
 <body>
   <!-- Barre d'outils : visible à l'écran, jamais imprimée -->
@@ -60,37 +60,29 @@
           <p class="cv-note">Moyenne des matchs individuels en compétition, par saison (septembre à août).</p>
           <table class="cv-table" id="cv-progression"></table>
         </section>
+        <section class="cv-bloc" id="cv-bloc-calendrier">
+          <h2>Prochaines compétitions</h2>
+          <table class="cv-table" id="cv-calendrier"></table>
+        </section>
       </div>
       <div>
         <section class="cv-bloc">
           <h2>Palmarès international</h2>
           <ol class="cv-palmares" id="cv-palmares-int"></ol>
         </section>
+        <section class="cv-bloc">
+          <h2>Palmarès national · Championnat de France</h2>
+          <ol class="cv-palmares cv-palmares-compact" id="cv-palmares-nat"></ol>
+        </section>
       </div>
     </div>
-
-    <section class="cv-bloc cv-bloc-large">
-      <h2>Palmarès national — Championnat de France</h2>
-      <ol class="cv-palmares cv-palmares-compact" id="cv-palmares-nat"></ol>
-    </section>
-
-    <section class="cv-bloc cv-saut">
-      <h2>Résultats internationaux</h2>
-      <p class="cv-note">Matchs individuels sur le circuit WSPS (World Shooting Para Sport), du plus récent au plus ancien.</p>
-      <table class="cv-table cv-table-large" id="cv-internationaux"></table>
-    </section>
-
-    <section class="cv-bloc" id="cv-bloc-calendrier">
-      <h2>Prochaines compétitions</h2>
-      <table class="cv-table cv-table-large" id="cv-calendrier"></table>
-    </section>
 
     <footer class="cv-pied" id="cv-pied"></footer>
   </article>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="i18n.js?v=2026-12-14-1"></script>
-  <script src="config.js?v=2026-12-14-1"></script>
-  <script src="cv.js?v=2026-12-14-1"></script>
+  <script src="i18n.js?v=2026-12-14-2"></script>
+  <script src="config.js?v=2026-12-14-2"></script>
+  <script src="cv.js?v=2026-12-14-2"></script>
 </body>
 </html>

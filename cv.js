@@ -14,7 +14,6 @@ const score = (n) => (n == null ? "" : nombreTexte(n));
 const NOMS_NATIONAUX = { "CDép": "Championnat départemental", "CRég": "Championnat régional" };
 const nomCompetition = (code) => TEXTES.fr["competition." + code] || NOMS_NATIONAUX[code] || code;
 const annee = (r) => (r.date ? r.date.slice(0, 4) : "");
-const place = (n) => (n === 1 ? "1er" : `${n}e`);
 function saisonDe(iso) {
   const [a, m] = iso.split("-").map(Number);
   const debut = m >= 9 ? a : a - 1;
@@ -83,7 +82,7 @@ function remplir(resultats, profil, calendrier) {
     EPREUVES.map((ep, i) => records[i] ? `<tr><td><b class="ep">${ep}</b></td><td class="num"><b>${score(records[i].score)}</b></td><td>${echapper(nomCompetition(records[i].competition))}</td><td>${formatDate(records[i].date)}</td></tr>` : "").join("")}</tbody>`;
 
   // Progression : 5 dernières saisons jouées
-  const saisons = [...new Set(EPREUVES.flatMap((ep) => individuels(ep).map((r) => r.saison)))].sort().slice(-5);
+  const saisons = [...new Set(EPREUVES.flatMap((ep) => individuels(ep).map((r) => r.saison)))].sort().slice(-4);
   const moyenne = (ep, s) => {
     const l = individuels(ep).filter((r) => r.saison === s);
     return l.length ? score(l.reduce((t, r) => t + r.score, 0) / l.length) : "–";
@@ -106,22 +105,14 @@ function remplir(resultats, profil, calendrier) {
   };
   $("#cv-palmares-nat").innerHTML = medailles.filter((r) => !estInternational(r)).map(ligneCourte).join("") || "<li>Aucun podium pour l'instant.</li>";
 
-  // Résultats internationaux (matchs individuels)
-  const internationaux = competitions.filter((r) => estInternational(r) && r.titre === "Individuel")
-    .sort((a, b) => b.date.localeCompare(a.date));
-  $("#cv-internationaux").innerHTML = `<thead><tr><th>Date</th><th>Compétition</th><th>Lieu</th><th>Épreuve</th><th class="num">Score</th><th class="num">Classement match</th><th class="num">Classement finale</th></tr></thead><tbody>${
-    internationaux.map((r) => `<tr><td>${formatDate(r.date)}</td><td>${echapper(nomCompetition(r.competition))}</td><td>${echapper(r.lieu)}</td>
-      <td><b class="ep">${echapper(r.epreuve)}</b></td><td class="num">${score(r.score)}</td>
-      <td class="num">${r.clt_match ? place(r.clt_match) : ""}</td><td class="num">${r.clt_final ? `<b>${place(r.clt_final)}</b>` : ""}</td></tr>`).join("")}</tbody>`;
-
   // Prochaines compétitions
   const d = new Date();
   const aujourdhui = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const aVenir = calendrier.filter((c) => (c.date_fin || c.date_debut) >= aujourdhui).slice(0, 8);
+  const aVenir = calendrier.filter((c) => (c.date_fin || c.date_debut) >= aujourdhui).slice(0, 3);
   $("#cv-bloc-calendrier").hidden = !aVenir.length;
-  $("#cv-calendrier").innerHTML = `<thead><tr><th>Dates</th><th>Compétition</th><th>Lieu</th><th>Épreuves</th></tr></thead><tbody>${
-    aVenir.map((c) => `<tr><td>${formatDate(c.date_debut)}${c.date_fin && c.date_fin !== c.date_debut ? " – " + formatDate(c.date_fin) : ""}</td>
-      <td>${echapper(nomCompetition(c.competition))}</td><td>${echapper(c.lieu)}</td><td>${echapper(c.epreuves)}</td></tr>`).join("")}</tbody>`;
+  $("#cv-calendrier").innerHTML = `<thead><tr><th>Date</th><th>Compétition</th></tr></thead><tbody>${
+    aVenir.map((c) => `<tr><td>${formatDate(c.date_debut)}</td>
+      <td><b>${echapper(nomCompetition(c.competition))}</b><br><small>${echapper([c.lieu, c.epreuves].filter(Boolean).join(" · "))}</small></td></tr>`).join("")}</tbody>`;
 
   $("#cv-pied").textContent = `Données à jour au ${formatDate(aujourdhui)} · version en ligne toujours à jour : maxdup37.github.io/resultats-sportifs/cv.html`;
 }
