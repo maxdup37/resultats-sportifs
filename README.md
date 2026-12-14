@@ -70,3 +70,7 @@ Maxence Dupont
 
 Après une modification de `style.css` ou d'un fichier `.js`, changer le numéro `?v=…` dans `index.html`
 pour que les navigateurs chargent la nouvelle version tout de suite.
+
+## Documentation
+
+Spécifications fonctionnelles, architecture technique, données, exploitation : [docs/documentation.md](docs/documentation.md) (version PDF : [docs/documentation.pdf](docs/documentation.pdf)).
