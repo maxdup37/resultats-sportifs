@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV sportif — Maxence Dupont</title>
+  <meta name="description" content="CV sportif de Maxence Dupont, tireur para-tir (carabine, catégorie SH2).">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="cv.css?v=2026-12-14-1">
+</head>
+<body>
+  <!-- Barre d'outils : visible à l'écran, jamais imprimée -->
+  <div class="outils">
+    <a href="./#accueil">← Retour au site</a>
+    <span class="outils-etat" id="etat">Chargement des résultats…</span>
+    <button type="button" id="btn-imprimer" class="principal" disabled>Imprimer / Enregistrer en PDF</button>
+  </div>
+
+  <article class="feuille" id="cv" aria-busy="true">
+    <header class="cv-entete">
+      <img class="cv-photo" src="photo.jpg" alt="Photo de Maxence Dupont">
+      <div class="cv-identite">
+        <p class="cv-surtitre">Para-tir · Carabine · Catégorie SH2</p>
+        <h1>Maxence <span>Dupont</span></h1>
+        <ul class="cv-epreuves">
+          <li><b>R4</b>10 m carabine à air, debout</li>
+          <li><b>R5</b>10 m carabine à air, couché</li>
+          <li><b>R9</b>50 m carabine, couché</li>
+        </ul>
+      </div>
+      <div class="cv-contact">
+        <img src="qr-code.svg" alt="QR code du site" class="cv-qr">
+        <ul>
+          <li><a class="lien-mail" href="#"><span class="adresse-mail"></span></a></li>
+          <li><a href="https://maxdup37.github.io/resultats-sportifs/">maxdup37.github.io/resultats-sportifs</a></li>
+          <li><a href="https://www.instagram.com/maxence.tirsportif/">Instagram @maxence.tirsportif</a></li>
+          <li><a href="https://www.fftir.org/athletes/dupont-maxence/">Fiche officielle FFTir</a></li>
+        </ul>
+      </div>
+    </header>
+    <div class="bande-tricolore" aria-hidden="true"></div>
+
+    <section class="cv-chiffres" id="cv-chiffres" aria-label="Chiffres clés"></section>
+
+    <div class="cv-colonnes">
+      <div>
+        <section class="cv-bloc">
+          <h2>Profil</h2>
+          <div id="cv-profil"></div>
+        </section>
+        <section class="cv-bloc">
+          <h2>Records personnels</h2>
+          <table class="cv-table" id="cv-records"></table>
+        </section>
+        <section class="cv-bloc">
+          <h2>Progression</h2>
+          <p class="cv-note">Moyenne des matchs individuels en compétition, par saison (septembre à août).</p>
+          <table class="cv-table" id="cv-progression"></table>
+        </section>
+      </div>
+      <div>
+        <section class="cv-bloc">
+          <h2>Palmarès international</h2>
+          <ol class="cv-palmares" id="cv-palmares-int"></ol>
+        </section>
+      </div>
+    </div>
+
+    <section class="cv-bloc cv-bloc-large">
+      <h2>Palmarès national — Championnat de France</h2>
+      <ol class="cv-palmares cv-palmares-compact" id="cv-palmares-nat"></ol>
+    </section>
+
+    <section class="cv-bloc cv-saut">
+      <h2>Résultats internationaux</h2>
+      <p class="cv-note">Matchs individuels sur le circuit WSPS (World Shooting Para Sport), du plus récent au plus ancien.</p>
+      <table class="cv-table cv-table-large" id="cv-internationaux"></table>
+    </section>
+
+    <section class="cv-bloc" id="cv-bloc-calendrier">
+      <h2>Prochaines compétitions</h2>
+      <table class="cv-table cv-table-large" id="cv-calendrier"></table>
+    </section>
+
+    <footer class="cv-pied" id="cv-pied"></footer>
+  </article>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+  <script src="i18n.js?v=2026-12-14-1"></script>
+  <script src="config.js?v=2026-12-14-1"></script>
+  <script src="cv.js?v=2026-12-14-1"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* CV sportif : une feuille A4 à l'écran, imprimée telle quelle (Imprimer / Enregistrer en PDF). */
+:root { --nuit: #0b1d3a; --nuit-2: #13305e; --bleu: #2453c7; --rouge: #e1323c; --texte: #1c2330; --doux: #5b6475; --trait: #dfe3ea; --fond: #f4f6fa; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #d9dee7; font: 10pt/1.45 Inter, system-ui, sans-serif; color: var(--texte); }
+a { color: inherit; text-decoration: none; }
+
+.outils { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .7rem 1rem;
+  background: var(--nuit); color: #fff; font-size: .9rem; }
+.outils a { color: #9cc0ff; font-weight: 600; }
+.outils-etat { flex: 1; color: rgba(255,255,255,.7); }
+.outils button { font: 600 .9rem Inter, sans-serif; padding: .55rem 1rem; border-radius: 999px; border: 0; background: #fff; color: var(--nuit); cursor: pointer; }
+.outils button:disabled { opacity: .5; cursor: default; }
+
+.feuille { width: 210mm; min-height: 297mm; margin: 1.5rem auto; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.18); padding: 0 0 10mm; }
+.feuille[aria-busy="true"] { opacity: .5; }
+
+/* En-tête */
+.cv-entete { display: grid; grid-template-columns: auto 1fr auto; gap: 7mm; align-items: center; padding: 9mm 12mm 8mm;
+  background: linear-gradient(135deg, var(--nuit), var(--nuit-2)); color: #fff; }
+.cv-photo { width: 34mm; height: 34mm; border-radius: 50%; object-fit: cover; border: 1.2mm solid rgba(255,255,255,.92); }
+.cv-surtitre { margin: 0; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: #9cc0ff; font-weight: 600; }
+h1 { margin: 1mm 0 3mm; font: 700 30pt/.95 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+h1 span { color: #7fb0ff; }
+.cv-epreuves { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2mm; font-size: 8.5pt; color: rgba(255,255,255,.85); }
+.cv-epreuves b { display: inline-block; min-width: 9mm; margin-right: 2mm; padding: 0 1.5mm; border-radius: 99px; background: #fff; color: var(--nuit); text-align: center; font-size: 7.5pt; }
+.cv-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 2.5mm; font-size: 7.8pt; text-align: right; }
+.cv-contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8mm; color: rgba(255,255,255,.9); }
+.cv-qr { width: 21mm; height: 21mm; background: #fff; padding: 1.2mm; border-radius: 2mm; }
+.bande-tricolore { height: 2mm; background: linear-gradient(90deg, var(--bleu) 0 33.3%, #fff 33.3% 66.6%, var(--rouge) 66.6%); border-bottom: 1px solid var(--trait); }
+
+/* Chiffres clés */
+.cv-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin: 6mm 12mm 2mm; border: 1px solid var(--trait); border-radius: 3mm; }
+.cv-chiffre { padding: 3mm 3.5mm; border-right: 1px solid var(--trait); display: grid; }
+.cv-chiffre:last-child { border-right: 0; }
+.cv-chiffre strong { font: 700 19pt/1 "Barlow Condensed", sans-serif; color: var(--nuit); }
+.cv-chiffre span { font-size: 7pt; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--bleu); margin-top: 1mm; }
+.cv-chiffre small { font-size: 7pt; color: var(--doux); }
+
+/* Blocs */
+.cv-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; padding: 0 12mm; }
+.cv-bloc { margin-top: 5mm; break-inside: avoid; }
+.feuille > .cv-bloc { padding: 0 12mm; }
+.cv-palmares.cv-palmares-compact { grid-template-columns: 1fr 1fr; column-gap: 7mm; gap: 1.3mm 7mm; }
+.cv-palmares.cv-palmares-compact li { font-size: 8pt; }
+.cv-palmares.cv-palmares-compact .pastille { width: 5mm; height: 5mm; font-size: 7pt; }
+.cv-palmares.cv-palmares-compact b { display: inline; }
+h2 { margin: 0 0 2mm; font: 700 13pt "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; color: var(--nuit);
+  border-bottom: .6mm solid var(--bleu); padding-bottom: 1mm; }
+#cv-profil p { margin: 0 0 2mm; }
+.cv-note { margin: 0 0 2mm; font-size: 7.8pt; color: var(--doux); }
+
+.cv-table { width: 100%; border-collapse: collapse; font-size: 8.3pt; }
+.cv-table th { text-align: left; font-size: 6.8pt; text-transform: uppercase; letter-spacing: .05em; color: var(--doux); font-weight: 700;
+  border-bottom: 1px solid var(--trait); padding: 1.2mm 1.5mm; }
+.cv-table td { padding: 1.2mm 1.5mm; border-bottom: 1px solid var(--trait); vertical-align: top; }
+.cv-table tr { break-inside: avoid; }
+.cv-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cv-table tbody tr:nth-child(even) { background: var(--fond); }
+.ep { display: inline-block; padding: 0 1.5mm; border-radius: 99px; background: #e6edfb; color: var(--bleu); font-size: 7.5pt; }
+
+.cv-palmares { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6mm; font-size: 8.3pt; }
+.cv-palmares li { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: center; break-inside: avoid; }
+.cv-palmares b { display: block; }
+.cv-palmares small { color: var(--doux); font-size: 7.5pt; }
+.pastille { display: inline-grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; font-weight: 700; font-size: 8pt; color: #1c2330; }
+.p-1 { background: #f2c94c; } .p-2 { background: #cfd6df; } .p-3 { background: #d89a6a; }
+
+.cv-pied { margin: 6mm 12mm 0; padding-top: 2mm; border-top: 1px solid var(--trait); font-size: 7pt; color: var(--doux); text-align: center; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .outils { display: none; }
+  .feuille { margin: 0; box-shadow: none; width: auto; min-height: 0; }
+  .cv-saut { break-before: page; padding-top: 10mm !important; }
+}
+@media screen and (max-width: 800px) {
+  .feuille { width: auto; margin: 0; min-height: 0; }
+  .cv-entete { grid-template-columns: 1fr; }
+  .cv-contact { align-items: flex-start; text-align: left; }
+  .cv-colonnes, .cv-palmares-compact { grid-template-columns: 1fr; }
+  .cv-chiffres { grid-template-columns: repeat(2, 1fr); }
+}

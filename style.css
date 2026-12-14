@@ -522,3 +522,4 @@ body:not(.vue-fiches) #tableau .series { gap: 0 .5rem; }
 .alerte-doublon { margin: .8rem 0 0; padding: .7rem .9rem; border-radius: 10px; background: #fff4d6; color: #6b4b00; border: 1px solid #f0d27a; font-size: .9rem; }
 [data-theme="dark"] .alerte-doublon { background: #3a2f12; color: #f5dc9a; border-color: #6b5a24; }
 @media (max-width: 700px) { .bouton-resultat .texte-large { display: none; } }
+.lien-cv { margin: -.4rem 0 1rem; }

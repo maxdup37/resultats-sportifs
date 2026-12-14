@@ -30,6 +30,7 @@ Site web de suivi des résultats sportifs de **Maxence Dupont**, tireur para-tir
 - **Présentation** (« À propos ») et **publications Instagram** choisies, modifiables une fois connecté.
 - **Prochaines compétitions** : calendrier modifiable une fois connecté, avec le nombre de jours restants ; bouton « + Résultat » sur une compétition commencée ou passée pour saisir le résultat déjà prérempli.
 - **Contact** : bouton e-mail sur l'accueil et en bas de page.
+- **CV sportif** (`cv.html`) : feuille A4 remplie avec les données en ligne (chiffres clés, records, progression, palmarès, résultats internationaux, prochaines compétitions), bouton « Imprimer / Enregistrer en PDF ».
 - **Partager** : envoi du lien, copie, et QR code (`qr-code.svg`, `qr-code.png` à imprimer).
 - **Français / English** : bouton de langue ; la langue du téléphone est choisie par défaut (`?lang=en` force l'anglais).
 - **Mode clair / sombre**.
